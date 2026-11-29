@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vestibulinho Etec — Simulado Interativo (1º e 2º Semestre 2026)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body, header, main, article, section, button, select {
+      transition-property: background-color, border-color, color;
+      transition-duration: 150ms;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased selection:bg-slate-200 selection:text-slate-900 dark:selection:bg-slate-800 dark:selection:text-slate-100">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <script>
+    // ===== Banco de provas =====
+    // Cada prova é um JSON: { id, titulo, exame, prova, textosBase, questoes[] }.
+    // Fontes, da menor para a maior prioridade (mesmo id = a de maior prioridade vence):
+    //   1) embutida:  blocos <script type="application/json" data-prova="..."> neste HTML (cópia de segurança)
+    //   2) repo:      provas/index.json + arquivos listados (quando a página roda num servidor, ex.: GitHub Pages)
+    //   3) importada: JSON enviado pelo usuário, guardado no IndexedDB do navegador
+    const STORAGE_KEYS = {
+      THEME: "etec_simulado_theme_v1",
+      LAST_SESSION: "etec_simulado_last_session_v1",
+      HISTORY: "etec_simulado_simulados_history_v1"
+    };
+
+    const REPO_INDEX_URL = "provas/index.json";
+    const IDB_NAME = "etec_simulados_db";
+    const IDB_STORE = "provas";
+    const SAFE_ID = /^[A-Za-z0-9_.:-]+$/;
+
+    const EXAMS = []; // [{ id, titulo, exame, prova, origem, questoes }]
+    let ALL_QUESTIONS_BY_ID = {};
+    const sources = { embutida: new Map(), repo: new Map(), importada: new Map() };
+    const memoryStore = new Map();
+    const bankStatus = { loading: true, repo: "pendente", repoCount: 0, repoMessage: "", idb: "ok", report: [] };
+
+    function escapeHtml(t) {
+      return String(t)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Valida e normaliza uma prova (qualquer fonte). Lança Error com mensagem em português.
+    function normalizeExam(data, fallbackId) {
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        throw new Error("formato inválido: esperado um objeto de prova");
+      }
+      const lista = Array.isArray(data.questoes) ? data.questoes : null;
+      if (!lista || lista.length === 0) throw new Error('o campo "questoes" está ausente ou vazio');
+
+      const id = String(data.id || fallbackId || "").trim();
+      if (!id) throw new Error('o campo "id" da prova está ausente');
+      if (!SAFE_ID.test(id)) throw new Error('o "id" da prova só pode ter letras, números, _ . : e -');
+
+      const textosBase = data.textosBase && typeof data.textosBase === "object" ? data.textosBase : {};
+      const prova = String(data.prova || data.titulo || id);
+      const seen = new Set();
+
+      const questoes = lista.map((q, i) => {
+        const rotulo = "questão " + (i + 1);
+        if (!q || typeof q !== "object") throw new Error(rotulo + ": formato inválido");
+        const qid = String(q.id || "").trim();
+        if (!qid) throw new Error(rotulo + ': falta o campo "id"');
+        if (!SAFE_ID.test(qid)) throw new Error(rotulo + ': o "id" só pode ter letras, números, _ . : e -');
+        if (seen.has(qid)) throw new Error(rotulo + ': id repetido (' + qid + ')');
+        seen.add(qid);
+        if (!q.enunciado) throw new Error(rotulo + " (" + qid + '): falta o "enunciado"');
+
+        const alt = q.alternativas;
+        const letras = ["A", "B", "C", "D", "E"];
+        if (!alt || !letras.every((l) => typeof alt[l] === "string" && alt[l].trim() !== "")) {
+          throw new Error(rotulo + " (" + qid + "): precisa das alternativas A, B, C, D e E");
+        }
+        const gabarito = String(q.gabarito || "").trim().toUpperCase();
+        if (!/^[A-E]$/.test(gabarito)) throw new Error(rotulo + " (" + qid + '): "gabarito" deve ser A, B, C, D ou E');
+
+        const base = q.contextoBase ? textosBase[q.contextoBase] : null;
+        if (q.contextoBase && !base) {
+          throw new Error(rotulo + " (" + qid + '): "contextoBase" ' + q.contextoBase + ' não existe em "textosBase"');
+        }
+        const extra = q.contexto || null;
+        const contexto = base && extra ? base + "\n\n" + extra : (base || extra || null);
+
+        return {
+          id: qid,
+          prova: escapeHtml(prova),
+          numero: Number(q.numero) || i + 1,
+          area: escapeHtml(q.area || "Geral"),
+          assunto: escapeHtml(q.assunto || ""),
+          contexto: contexto ? escapeHtml(contexto) : null,
+          enunciado: escapeHtml(q.enunciado),
+          alternativas: {
+            A: escapeHtml(alt.A), B: escapeHtml(alt.B), C: escapeHtml(alt.C), D: escapeHtml(alt.D), E: escapeHtml(alt.E)
+          },
+          gabarito,
+          comentario: escapeHtml(q.comentario || "Sem comentário cadastrado.")
+        };
+      });
+
+      return {
+        id,
+        titulo: escapeHtml(data.titulo || prova),
+        exame: escapeHtml(data.exame || ""),
+        prova: escapeHtml(prova),
+        questoes
+      };
+    }
+
+    function rebuildExams() {
+      const byId = new Map();
+      ["embutida", "repo", "importada"].forEach((origem) => {
+        sources[origem].forEach((exam, id) => byId.set(id, { ...exam, origem }));
+      });
+      EXAMS.length = 0;
+      byId.forEach((exam) => EXAMS.push(exam));
+      ALL_QUESTIONS_BY_ID = {};
+      EXAMS.forEach((e) => e.questoes.forEach((q) => { ALL_QUESTIONS_BY_ID[q.id] = q; }));
+    }
+
+    function loadEmbeddedExams() {
+      document.querySelectorAll('script[type="application/json"][data-prova]').forEach((el) => {
+        try {
+          const exam = normalizeExam(JSON.parse(el.textContent), el.getAttribute("data-prova"));
+          sources.embutida.set(exam.id, exam);
+        } catch (e) {
+          console.warn("Prova embutida ignorada:", e && e.message ? e.message : e);
+        }
+      });
+    }
+
+    async function fetchJson(url) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 8000);
+      try {
+        const r = await fetch(url, { cache: "no-cache", signal: ctrl.signal });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return await r.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // Lê provas/index.json e cada arquivo listado nele.
+    // Formato aceito: { "provas": [ { "id": "...", "titulo": "...", "arquivo": "x.json" } ] } ou lista de nomes de arquivo.
+    async function loadRepoExams() {
+      try {
+        const index = await fetchJson(REPO_INDEX_URL);
+        const itens = Array.isArray(index) ? index : (index && index.provas);
+        if (!Array.isArray(itens) || itens.length === 0) throw new Error('"provas/index.json" não tem a lista "provas"');
+        let ok = 0;
+        const erros = [];
+        for (const item of itens) {
+          const arquivo = typeof item === "string" ? item : (item && item.arquivo);
+          if (!arquivo) continue;
+          try {
+            const data = await fetchJson("provas/" + arquivo);
+            const exam = normalizeExam(data, item && item.id);
+            sources.repo.set(exam.id, exam);
+            ok += 1;
+          } catch (e) {
+            erros.push(arquivo + ": " + (e && e.message ? e.message : e));
+          }
+        }
+        bankStatus.repo = ok > 0 ? "ok" : "erro";
+        bankStatus.repoCount = ok;
+        bankStatus.repoMessage = erros.join(" • ");
+      } catch (e) {
+        bankStatus.repo = "indisponivel";
+        bankStatus.repoMessage = e && e.message ? e.message : String(e);
+      }
+    }
+
+    // ----- IndexedDB (com reserva em memória se o navegador não permitir) -----
+    function idbOpen() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) { reject(new Error("IndexedDB indisponível")); return; }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => { req.result.createObjectStore(IDB_STORE, { keyPath: "id" }); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error("falha ao abrir o banco"));
+      });
+    }
+
+    function idbRun(mode, fn) {
+      return idbOpen().then((db) => new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, mode);
+        const req = fn(tx.objectStore(IDB_STORE));
+        tx.oncomplete = () => { db.close(); resolve(req ? req.result : undefined); };
+        tx.onerror = () => { db.close(); reject(tx.error || new Error("falha na transação")); };
+        tx.onabort = () => { db.close(); reject(tx.error || new Error("transação cancelada")); };
+      }));
+    }
+
+    async function bankGetAll() {
+      try { const r = await idbRun("readonly", (s) => s.getAll()); bankStatus.idb = "ok"; return r || []; }
+      catch (_) { bankStatus.idb = "memoria"; return Array.from(memoryStore.values()); }
+    }
+    async function bankPut(rec) {
+      try { await idbRun("readwrite", (s) => s.put(rec)); }
+      catch (_) { bankStatus.idb = "memoria"; memoryStore.set(rec.id, rec); }
+    }
+    async function bankDelete(id) {
+      memoryStore.delete(id);
+      try { await idbRun("readwrite", (s) => s.delete(id)); } catch (_) {}
+    }
+
+    async function loadImportedExams() {
+      const recs = await bankGetAll();
+      recs.forEach((rec) => {
+        try {
+          const exam = normalizeExam(rec.raw, rec.id);
+          sources.importada.set(exam.id, exam);
+        } catch (e) {
+          console.warn("Prova importada ignorada:", e && e.message ? e.message : e);
+        }
+      });
+    }
+
+    async function initBank() {
+      await Promise.all([loadRepoExams(), loadImportedExams()]);
+      bankStatus.loading = false;
+      rebuildExams();
+      if (state.view === "setup") render();
+    }
+
+    async function importExamFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+      const report = [];
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          let data;
+          try { data = JSON.parse(text); } catch (_) { throw new Error("o arquivo não é um JSON válido"); }
+          const items = Array.isArray(data) ? data : [data];
+          const fallback = file.name.replace(/\.json$/i, "").replace(/[^A-Za-z0-9_.:-]+/g, "-");
+          for (const item of items) {
+            const exam = normalizeExam(item, items.length === 1 ? fallback : null);
+            const existed = EXAMS.some((e) => e.id === exam.id);
+            const conflitos = exam.questoes.filter((q) =>
+              EXAMS.some((e) => e.id !== exam.id && e.questoes.some((x) => x.id === q.id))
+            ).length;
+            await bankPut({ id: exam.id, raw: item, importadoEm: new Date().toISOString() });
+            sources.importada.set(exam.id, exam);
+            rebuildExams();
+            let msg = exam.titulo + ": " + exam.questoes.length + " questões " +
+              (existed ? "(substituiu a prova de mesmo id)" : "importadas");
+            if (conflitos > 0) {
+              msg += " — atenção: " + conflitos + " id(s) de questão já existem em outra prova e podem misturar o histórico";
+            }
+            report.push({ ok: true, warn: conflitos > 0, text: msg });
+          }
+        } catch (e) {
+          report.push({ ok: false, text: file.name + ": " + (e && e.message ? e.message : e) });
+        }
+      }
+      bankStatus.report = report;
+      rebuildExams();
+      if (state.view === "setup") render();
+    }
+
+    async function removeImportedExam(idx) {
+      const exam = EXAMS[idx];
+      if (!exam || exam.origem !== "importada") return;
+      if (state.confirmRemoveId !== exam.id) {
+        state.confirmRemoveId = exam.id;
+        render();
+        return;
+      }
+      state.confirmRemoveId = null;
+      await bankDelete(exam.id);
+      sources.importada.delete(exam.id);
+      rebuildExams();
+      render();
+    }
+
+    // ----- Interface do banco -----
+    function ensureSelections() {
+      if (state.sourceMode !== "CUSTOM" && !EXAMS.some((e) => e.id === state.sourceMode)) {
+        state.sourceMode = EXAMS.length > 0 ? EXAMS[0].id : "CUSTOM";
+      }
+      if (state.customExamFilter !== "ALL" && !EXAMS.some((e) => e.id === state.customExamFilter)) {
+        state.customExamFilter = "ALL";
+      }
+    }
+
+    function selectSource(idx) {
+      state.sourceMode = idx < 0 ? "CUSTOM" : EXAMS[idx].id;
+      render();
+    }
+
+    function cardClasses(selected) {
+      return selected
+        ? "border-emerald-600 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100"
+        : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-slate-100";
+    }
+    function cardSubClasses(selected) {
+      return selected ? "text-emerald-700 dark:text-emerald-300" : "text-slate-500 dark:text-slate-400";
+    }
+
+    function renderExamCards() {
+      const cards = EXAMS.map((e, idx) => {
+        const sel = state.sourceMode === e.id;
+        return `
+                <button type="button" onclick="selectSource(${idx})" class="text-left p-4 rounded-xl border transition ${cardClasses(sel)}">
+                  <div class="text-sm font-semibold">${e.titulo}</div>
+                  <div class="text-xs mt-1 ${cardSubClasses(sel)}">${e.questoes.length} questões${e.exame ? " • Exame " + e.exame : ""}</div>
+                </button>`;
+      }).join("");
+
+      const customSel = state.sourceMode === "CUSTOM";
+      const custom = `
+                <button type="button" onclick="selectSource(-1)" class="text-left p-4 rounded-xl border transition ${cardClasses(customSel)}">
+                  <div class="text-sm font-semibold">Quiz Misto / Custom</div>
+                  <div class="text-xs mt-1 ${cardSubClasses(customSel)}">Filtro por prova, área e foco</div>
+                </button>`;
+
+      const vazio = EXAMS.length === 0
+        ? `<div class="sm:col-span-3 p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm text-slate-500 dark:text-slate-400">${
+            bankStatus.loading
+              ? "Carregando provas…"
+              : "Nenhuma prova carregada. Importe um arquivo JSON abaixo ou confira o arquivo provas/index.json."
+          }</div>`
+        : "";
+      return vazio + cards + custom;
+    }
+
+    function renderExamFilterOptions() {
+      const total = EXAMS.reduce((acc, e) => acc + e.questoes.length, 0);
+      const all = `<option value="ALL" ${state.customExamFilter === "ALL" ? "selected" : ""}>Todas as provas (${total} questões)</option>`;
+      const each = EXAMS.map((e) =>
+        `<option value="${e.id}" ${state.customExamFilter === e.id ? "selected" : ""}>Apenas ${e.titulo}</option>`
+      ).join("");
+      return all + each;
+    }
+
+    function originBadge(origem) {
+      const label = origem === "importada" ? "Importada" : origem === "repo" ? "Repositório" : "Embutida";
+      const cls = origem === "importada"
+        ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
+        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+      return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cls}">${label}</span>`;
+    }
+
+    function renderBankSection() {
+      let repoMsg;
+      if (bankStatus.loading) {
+        repoMsg = "Verificando o repositório (provas/index.json)…";
+      } else if (bankStatus.repo === "ok") {
+        repoMsg = "Repositório: " + bankStatus.repoCount + " prova(s) carregada(s) de provas/index.json.";
+      } else {
+        repoMsg = "Repositório não encontrado (normal fora do GitHub Pages). Usando as provas embutidas e as importadas.";
+      }
+      const repoWarn = !bankStatus.loading && bankStatus.repo !== "indisponivel" && bankStatus.repoMessage
+        ? `<p class="text-xs text-amber-700 dark:text-amber-300">${escapeHtml(bankStatus.repoMessage)}</p>`
+        : "";
+      const idbWarn = bankStatus.idb === "memoria"
+        ? `<p class="text-xs text-amber-700 dark:text-amber-300">O navegador não permitiu guardar o banco: as provas importadas valem só até fechar a página.</p>`
+        : "";
+
+      const rows = EXAMS.map((e, idx) => {
+        const removable = e.origem === "importada";
+        const confirming = state.confirmRemoveId === e.id;
+        return `
+              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="min-w-0 space-y-0.5">
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-words">${e.titulo}</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400">${e.questoes.length} questões • id ${e.id}</div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  ${originBadge(e.origem)}
+                  ${removable ? `<button type="button" onclick="removeImportedExam(${idx})" class="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer ${
+                    confirming
+                      ? "border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200"
+                      : "border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                  }">${confirming ? "Confirmar remoção" : "Remover"}</button>` : ""}
+                </div>
+              </div>`;
+      }).join("");
+
+      const report = (bankStatus.report || []).map((r) => `
+              <li class="${r.ok ? (r.warn ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300") : "text-rose-700 dark:text-rose-300"}">${r.ok ? (r.warn ? "⚠ " : "✓ ") : "✗ "}${escapeHtml(r.text)}</li>`).join("");
+
+      return `
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-4">
+            <div class="space-y-1">
+              <h2 class="text-sm font-bold text-slate-900 dark:text-slate-100">Banco de provas</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${repoMsg}</p>
+              ${repoWarn}
+              ${idbWarn}
+            </div>
+
+            <div class="space-y-2">${rows}</div>
+
+            <div class="space-y-2">
+              <label class="inline-flex items-center px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer">
+                Importar prova (JSON)
+                <input type="file" accept=".json,application/json" multiple class="hidden"
+                  onchange="importExamFiles(this.files).then(() => { this.value = ''; })" />
+              </label>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                Aceita um ou vários arquivos. Se o id da prova já existir, a importada substitui a anterior.
+              </p>
+              ${report ? `<ul class="text-xs space-y-1">${report}</ul>` : ""}
+            </div>
+          </section>`;
+    }
+
+    
+
+    function loadHistoryFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && typeof parsed === "object") {
+          const keys = Object.keys(parsed);
+          if (keys.length === 0) return [];
+          const totalHits = Object.values(parsed).reduce((acc, item) => acc + (Number(item.hits) || 0), 0);
+          const totalMisses = Object.values(parsed).reduce((acc, item) => acc + (Number(item.misses) || 0), 0);
+          const total = totalHits + totalMisses;
+          return [
+            {
+              id: "legacy-migrated-1",
+              title: "Simulado Anterior (Migrado)",
+              completedAt: new Date().toISOString(),
+              hits: totalHits,
+              misses: totalMisses,
+              total: total,
+              percentual: total > 0 ? Math.round((totalHits / total) * 100) : 0,
+              questionIds: [],
+              answers: {},
+              timerSeconds: 0,
+              feedbackMode: "check",
+              sourceMode: "CUSTOM"
+            }
+          ];
+        }
+        return [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveHistoryToStorage(historyList) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(Array.isArray(historyList) ? historyList : []));
+      } catch (_) {}
+    }
+
+    function loadLastSessionFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.LAST_SESSION);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.questionIds) || parsed.questionIds.length === 0) {
+          return null;
+        }
+        return parsed;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    const state = {
+      darkMode: false,
+      view: "setup",
+      sourceMode: "1SEM_2026",
+      confirmRemoveId: null,
+      customCount: 20,
+      customExamFilter: "ALL",
+      customAreaFilter: "ALL",
+      customFocus: "ALL",
+      feedbackMode: "check",
+      timerEnabled: true,
+      timerSeconds: 0,
+      timerPaused: false,
+      timerInterval: null,
+      activeQuestions: [],
+      activeTitle: "",
+      currentIndex: 0,
+      answers: {},
+      checked: {},
+      lastCompletedAt: null,
+      recordedSessionId: null,
+      hasSavedSession: false,
+      savedSessionSummary: null,
+      history: loadHistoryFromStorage()
+    };
+
+    function saveLastSessionToStorage() {
+      try {
+        if (!state.activeQuestions || state.activeQuestions.length === 0) return;
+        const payload = {
+          savedView: state.view === "setup" ? "quiz" : state.view,
+          title: state.activeTitle,
+          sourceMode: state.sourceMode,
+          questionIds: state.activeQuestions.map((q) => q.id),
+          feedbackMode: state.feedbackMode,
+          timerEnabled: state.timerEnabled,
+          timerSeconds: state.timerSeconds,
+          timerPaused: state.timerPaused,
+          currentIndex: state.currentIndex,
+          answers: state.answers,
+          checked: state.checked,
+          completedAt: state.view === "results" ? (state.lastCompletedAt || new Date().toISOString()) : null
+        };
+        localStorage.setItem(STORAGE_KEYS.LAST_SESSION, JSON.stringify(payload));
+      } catch (_) {}
+    }
+
+    function refreshSavedSessionMeta() {
+      const saved = loadLastSessionFromStorage();
+      if (!saved) {
+        state.hasSavedSession = false;
+        state.savedSessionSummary = null;
+        return;
+      }
+      const answeredCount = saved.answers ? Object.keys(saved.answers).length : 0;
+      const isFinished = saved.savedView === "results" || Boolean(saved.completedAt);
+      state.hasSavedSession = true;
+      state.savedSessionSummary = {
+        title: saved.title || "Último Simulado",
+        answeredCount,
+        totalCount: saved.questionIds.length,
+        timerSeconds: Number(saved.timerSeconds) || 0,
+        isFinished,
+        completedAt: saved.completedAt || null
+      };
+    }
+
+    function resumeLastSession() {
+      const saved = loadLastSessionFromStorage();
+      if (!saved) return;
+
+      const restoredQuestions = saved.questionIds
+        .map((id) => ALL_QUESTIONS_BY_ID[id])
+        .filter(Boolean);
+
+      if (restoredQuestions.length === 0) return;
+
+      state.activeQuestions = restoredQuestions;
+      state.activeTitle = saved.title || "Último Simulado";
+      state.sourceMode = saved.sourceMode || "1SEM_2026";
+      state.feedbackMode = saved.feedbackMode === "end" ? "end" : "check";
+      state.timerEnabled = saved.timerEnabled !== false;
+      state.timerSeconds = Number(saved.timerSeconds) || 0;
+      state.timerPaused = Boolean(saved.timerPaused);
+      state.currentIndex = Math.max(0, Math.min(Number(saved.currentIndex) || 0, restoredQuestions.length - 1));
+      state.answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
+      state.checked = saved.checked && typeof saved.checked === "object" ? saved.checked : {};
+      state.lastCompletedAt = saved.completedAt || null;
+
+      const isFinished = saved.savedView === "results" || Boolean(saved.completedAt);
+      if (isFinished) {
+        stopTimer();
+        state.view = "results";
+      } else {
+        state.view = "quiz";
+        if (state.timerEnabled) {
+          startTimer();
+        }
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function formatDateTimePtBr(isoString) {
+      try {
+        const d = isoString ? new Date(isoString) : new Date();
+        if (Number.isNaN(d.getTime())) return "Data não informada";
+        const datePart = d.toLocaleDateString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric"
+        });
+        const timePart = d.toLocaleTimeString("pt-BR", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+        return `${datePart} às ${timePart}`;
+      } catch (_) {
+        return "Data não informada";
+      }
+    }
+
+    function calculateQuizSummary() {
+      let acertos = 0;
+      let erros = 0;
+      let emBranco = 0;
+      const areaMap = {};
+
+      const detalhadas = state.activeQuestions.map((q) => {
+        const respostaUsuario = state.answers[q.id] || null;
+        const acertou = respostaUsuario === q.gabarito;
+
+        if (!areaMap[q.area]) {
+          areaMap[q.area] = { area: q.area, acertos: 0, total: 0 };
+        }
+        areaMap[q.area].total += 1;
+
+        if (!respostaUsuario) {
+          emBranco += 1;
+        } else if (acertou) {
+          acertos += 1;
+          areaMap[q.area].acertos += 1;
+        } else {
+          erros += 1;
+        }
+
+        return { q, respostaUsuario, acertou };
+      });
+
+      const total = state.activeQuestions.length;
+      const percentual = total > 0 ? Math.round((acertos / total) * 100) : 0;
+
+      return {
+        acertos,
+        erros,
+        emBranco,
+        erradasOuBranco: erros + emBranco,
+        total,
+        percentual,
+        areas: Object.values(areaMap),
+        detalhadas
+      };
+    }
+
+    function recordCompletedSimuladoInHistory(completedIso) {
+      const summary = calculateQuizSummary();
+      const sessionId = `sim-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const entry = {
+        id: sessionId,
+        title: state.activeTitle,
+        completedAt: completedIso || new Date().toISOString(),
+        hits: summary.acertos,
+        misses: summary.erros + summary.emBranco,
+        total: summary.total,
+        percentual: summary.percentual,
+        questionIds: state.activeQuestions.map((q) => q.id),
+        answers: { ...state.answers },
+        timerSeconds: state.timerSeconds,
+        feedbackMode: state.feedbackMode,
+        sourceMode: state.sourceMode
+      };
+
+      state.history = [entry, ...(Array.isArray(state.history) ? state.history : [])];
+      state.recordedSessionId = sessionId;
+      saveHistoryToStorage(state.history);
+    }
+
+    function inspectHistorySession(sessionId) {
+      const list = Array.isArray(state.history) ? state.history : [];
+      const found = list.find((item) => item.id === sessionId);
+      if (!found || !Array.isArray(found.questionIds) || found.questionIds.length === 0) return;
+
+      const restoredQuestions = found.questionIds
+        .map((id) => ALL_QUESTIONS_BY_ID[id])
+        .filter(Boolean);
+      if (restoredQuestions.length === 0) return;
+
+      stopTimer();
+      state.activeQuestions = restoredQuestions;
+      state.activeTitle = found.title || "Simulado Concluído";
+      state.sourceMode = found.sourceMode || "CUSTOM";
+      state.feedbackMode = found.feedbackMode || "end";
+      state.timerSeconds = Number(found.timerSeconds) || 0;
+      state.timerPaused = false;
+      state.currentIndex = 0;
+      state.answers = found.answers && typeof found.answers === "object" ? { ...found.answers } : {};
+      state.checked = {};
+      state.lastCompletedAt = found.completedAt || null;
+      state.recordedSessionId = found.id;
+      state.view = "results";
+
+      saveLastSessionToStorage();
+      refreshSavedSessionMeta();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function finalizeCurrentSession() {
+      stopTimer();
+      const completedIso = new Date().toISOString();
+      state.lastCompletedAt = completedIso;
+
+      if (!state.recordedSessionId) {
+        recordCompletedSimuladoInHistory(completedIso);
+      }
+
+      state.view = "results";
+      saveLastSessionToStorage();
+      refreshSavedSessionMeta();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearAccumulatedHistory() {
+      state.history = [];
+      saveHistoryToStorage(state.history);
+      render();
+    }
+
+    function getAllAreas() {
+      const set = new Set();
+      EXAMS.forEach((e) => e.questoes.forEach((q) => set.add(q.area)));
+      return Array.from(set);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildCustomQuizQuestions() {
+      let pool = [];
+      const examsPool = state.customExamFilter === "ALL" ? EXAMS : EXAMS.filter((e) => e.id === state.customExamFilter);
+      examsPool.forEach((e) => { pool.push(...e.questoes); });
+
+      if (state.customAreaFilter && state.customAreaFilter !== "ALL") {
+        pool = pool.filter((q) => q.area === state.customAreaFilter);
+      }
+
+      const sessions = Array.isArray(state.history) ? state.history : [];
+
+      if (state.customFocus === "MISSED_FIRST") {
+        const missedIds = new Set();
+        sessions.forEach((s) => {
+          if (!Array.isArray(s.questionIds) || !s.answers) return;
+          s.questionIds.forEach((qid) => {
+            const qObj = ALL_QUESTIONS_BY_ID[qid];
+            if (qObj && s.answers[qid] && s.answers[qid] !== qObj.gabarito) {
+              missedIds.add(qid);
+            }
+          });
+        });
+        const missed = pool.filter((q) => missedIds.has(q.id));
+        if (missed.length > 0) {
+          const rest = shuffleArray(pool.filter((q) => !missedIds.has(q.id)));
+          pool = [...shuffleArray(missed), ...rest];
+        } else {
+          pool = shuffleArray(pool);
+        }
+      } else if (state.customFocus === "UNSEEN_FIRST") {
+        const seenIds = new Set();
+        sessions.forEach((s) => {
+          if (Array.isArray(s.questionIds)) {
+            s.questionIds.forEach((qid) => seenIds.add(qid));
+          }
+        });
+        const unseen = pool.filter((q) => !seenIds.has(q.id));
+        const seen = shuffleArray(pool.filter((q) => seenIds.has(q.id)));
+        pool = [...shuffleArray(unseen), ...seen];
+      } else {
+        pool = shuffleArray(pool);
+      }
+
+      const limit = Math.max(5, Math.min(100, Number(state.customCount) || 20));
+      return pool.slice(0, Math.min(limit, pool.length));
+    }
+
+    function startNewQuiz(overrideList = null, overrideTitle = null, overrideSource = null) {
+      let questions = overrideList;
+      let title = overrideTitle;
+      const mode = overrideSource || state.sourceMode;
+
+      if (!questions) {
+        const exam = EXAMS.find((e) => e.id === mode);
+        if (exam) {
+          questions = [...exam.questoes];
+          title = `${exam.titulo} — ${exam.questoes.length} Questões`;
+        } else {
+          questions = buildCustomQuizQuestions();
+          const areaLabel = state.customAreaFilter === "ALL" ? "Áreas Mistas" : state.customAreaFilter;
+          title = `Quiz Personalizado (${questions.length} questões • ${areaLabel})`;
+        }
+      }
+
+      state.activeQuestions = questions;
+      state.activeTitle = title;
+      state.sourceMode = mode;
+      state.answers = {};
+      state.checked = {};
+      state.recordedSessionId = null;
+      state.lastCompletedAt = null;
+      state.currentIndex = 0;
+      state.timerSeconds = 0;
+      state.timerPaused = false;
+      state.view = "quiz";
+
+      saveLastSessionToStorage();
+      refreshSavedSessionMeta();
+
+      if (state.timerEnabled) {
+        startTimer();
+      } else {
+        stopTimer();
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryMissedQuestions() {
+      const missed = state.activeQuestions.filter((q) => state.answers[q.id] !== q.gabarito);
+      if (missed.length === 0) return;
+      startNewQuiz(missed, `${state.activeTitle} • Revisão de Erros (${missed.length})`, "CUSTOM");
+    }
+
+    function goToSetupPreservingProgress() {
+      stopTimer();
+      saveLastSessionToStorage();
+      refreshSavedSessionMeta();
+      state.view = "setup";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHistoryView() {
+      stopTimer();
+      if (state.view === "quiz") {
+        saveLastSessionToStorage();
+        refreshSavedSessionMeta();
+      }
+      state.view = "history";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function handleSelectOption(questionId, letter) {
+      if (state.feedbackMode === "check" && state.checked[questionId]) {
+        return;
+      }
+      state.answers[questionId] = letter;
+      saveLastSessionToStorage();
+      render();
+    }
+
+    function handleCheck() {
+      const q = state.activeQuestions[state.currentIndex];
+      if (!q || !state.answers[q.id]) return;
+      state.checked[q.id] = true;
+      saveLastSessionToStorage();
+      render();
+    }
+
+    function handlePrev() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        saveLastSessionToStorage();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function handleNextOrFinish() {
+      if (state.currentIndex < state.activeQuestions.length - 1) {
+        state.currentIndex += 1;
+        saveLastSessionToStorage();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finalizeCurrentSession();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      if (index >= 0 && index < state.activeQuestions.length) {
+        state.currentIndex = index;
+        saveLastSessionToStorage();
+        render();
+      }
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.THEME);
+        if (saved === "dark") {
+          state.darkMode = true;
+        } else if (saved === "light") {
+          state.darkMode = false;
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          state.darkMode = true;
+        }
+      } catch (_) {}
+      applyThemeClass();
+    }
+
+    function applyThemeClass() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      applyThemeClass();
+      try {
+        localStorage.setItem(STORAGE_KEYS.THEME, state.darkMode ? "dark" : "light");
+      } catch (_) {}
+      render();
+    }
+
+    function formatSeconds(totalSeconds) {
+      const safe = Math.max(0, Math.floor(totalSeconds));
+      const hours = Math.floor(safe / 3600);
+      const minutes = Math.floor((safe % 3600) / 60);
+      const seconds = safe % 60;
+      const pad = (v) => String(v).padStart(2, "0");
+      return hours > 0
+        ? `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`
+        : `${pad(minutes)}:${pad(seconds)}`;
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.timerEnabled) return;
+      state.timerPaused = false;
+      state.timerInterval = setInterval(() => {
+        if (!state.timerPaused && state.view === "quiz") {
+          state.timerSeconds += 1;
+          const el = document.getElementById("header-timer-value");
+          if (el) {
+            el.textContent = formatSeconds(state.timerSeconds);
+          }
+          if (state.timerSeconds % 5 === 0) {
+            saveLastSessionToStorage();
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (!state.timerEnabled || state.view !== "quiz") return;
+      state.timerPaused = !state.timerPaused;
+      saveLastSessionToStorage();
+      render();
+    }
+
+    function getSunIcon() {
+      return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+    }
+
+    function getMoonIcon() {
+      return `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+    }
+
+    function renderHeader() {
+      const historyCount = Array.isArray(state.history) ? state.history.length : 0;
+
+      return `
+        <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-20">
+          <div class="max-w-3xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+            <div class="min-w-0">
+              <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+                Vestibulinho Etec • Banco de provas
+              </div>
+              <div class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 truncate">
+                ${
+                  state.view === "setup"
+                    ? "Configuração de Simulado"
+                    : state.view === "history"
+                      ? "Histórico de Simulados"
+                      : state.activeTitle
+                }
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 sm:shrink-0">
+              ${
+                state.view === "quiz" && state.timerEnabled
+                  ? `
+                    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                      <span id="header-timer-value" class="font-mono font-semibold">${formatSeconds(state.timerSeconds)}</span>
+                      <button
+                        type="button"
+                        onclick="toggleTimerPause()"
+                        class="ml-1 px-2 py-0.5 rounded text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                      >
+                        ${state.timerPaused ? "Retomar" : "Pausar"}
+                      </button>
+                    </div>
+                  `
+                  : ""
+              }
+
+              ${
+                state.view !== "history"
+                  ? `
+                    <button
+                      type="button"
+                      onclick="openHistoryView()"
+                      class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                    >
+                      Histórico${historyCount > 0 ? ` (${historyCount})` : ""}
+                    </button>
+                  `
+                  : ""
+              }
+
+              ${
+                state.view !== "setup"
+                  ? `
+                    <button
+                      type="button"
+                      onclick="goToSetupPreservingProgress()"
+                      class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700"
+                    >
+                      Início
+                    </button>
+                  `
+                  : ""
+              }
+
+              <button
+                type="button"
+                onclick="toggleDarkMode()"
+                aria-label="${state.darkMode ? "Ativar modo claro" : "Ativar modo noturno"}"
+                title="${state.darkMode ? "Alternar modo claro/noturno" : "Alternar modo claro/noturno"}"
+                class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center gap-1.5 text-xs font-medium"
+              >
+                ${state.darkMode ? getSunIcon() : getMoonIcon()}
+                <span class="hidden sm:inline">${state.darkMode ? "Claro" : "Noturno"}</span>
+              </button>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderSetupView() {
+      refreshSavedSessionMeta();
+      ensureSelections();
+      const areas = getAllAreas();
+
+      return `
+        <main class="flex-1 max-w-2xl w-full mx-auto px-4 py-6 sm:py-10 space-y-5">
+          ${
+            state.hasSavedSession && state.savedSessionSummary
+              ? `
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                  <div class="space-y-0.5 min-w-0">
+                    <div class="text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                      ${state.savedSessionSummary.isFinished ? "Última prova concluída salva" : "Última prova em andamento salva"}
+                    </div>
+                    <div class="text-sm font-bold text-slate-900 dark:text-slate-100 truncate">
+                      ${state.savedSessionSummary.title}
+                    </div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">
+                      ${state.savedSessionSummary.answeredCount} de ${state.savedSessionSummary.totalCount} respondidas • Tempo: ${formatSeconds(state.savedSessionSummary.timerSeconds)}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="resumeLastSession()"
+                    class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shrink-0"
+                  >
+                    ${state.savedSessionSummary.isFinished ? "Ver Última Prova" : "Continuar Prova"}
+                  </button>
+                </section>
+              `
+              : ""
+          }
+
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="space-y-1.5">
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+                Simulado Vestibulinho Etec
+              </h1>
+              <p class="text-sm text-slate-600 dark:text-slate-400">
+                Escolha uma prova completa ou monte um quiz personalizado/misto.
+              </p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Prova ou modo de quiz
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                ${renderExamCards()}
+              </div>
+            </div>
+
+            ${
+              state.sourceMode === "CUSTOM"
+                ? `
+                  <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                          Origem das questões
+                        </label>
+                        <select
+                          onchange="state.customExamFilter = this.value; render();"
+                          class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                        >
+                          ${renderExamFilterOptions()}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                          Área do conhecimento
+                        </label>
+                        <select
+                          onchange="state.customAreaFilter = this.value; render();"
+                          class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                        >
+                          <option value="ALL" ${state.customAreaFilter === "ALL" ? "selected" : ""}>Todas as áreas (Misto)</option>
+                          ${areas
+                            .map(
+                              (a) =>
+                                `<option value="${a}" ${state.customAreaFilter === a ? "selected" : ""}>${a}</option>`
+                            )
+                            .join("")}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                          Quantidade de questões
+                        </label>
+                        <select
+                          onchange="state.customCount = Number(this.value); render();"
+                          class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                        >
+                          ${[10, 15, 20, 30, 50]
+                            .map(
+                              (n) =>
+                                `<option value="${n}" ${state.customCount === n ? "selected" : ""}>${n} questões</option>`
+                            )
+                            .join("")}
+                        </select>
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                          Prioridade de seleção
+                        </label>
+                        <select
+                          onchange="state.customFocus = this.value; render();"
+                          class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2 text-xs sm:text-sm text-slate-900 dark:text-slate-100"
+                        >
+                          <option value="ALL" ${state.customFocus === "ALL" ? "selected" : ""}>Aleatório geral</option>
+                          <option value="MISSED_FIRST" ${state.customFocus === "MISSED_FIRST" ? "selected" : ""}>Priorizar questões erradas</option>
+                          <option value="UNSEEN_FIRST" ${state.customFocus === "UNSEEN_FIRST" ? "selected" : ""}>Priorizar questões não vistas</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                `
+                : ""
+            }
+
+            <div class="space-y-2.5">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                Quando exibir o gabarito e comentário
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onclick="state.feedbackMode = 'check'; render();"
+                  class="text-left p-4 rounded-xl border transition ${
+                    state.feedbackMode === 'check'
+                      ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-slate-100'
+                  }"
+                >
+                  <div class="text-sm font-semibold">Após Check</div>
+                  <div class="text-xs mt-1 ${
+                    state.feedbackMode === 'check'
+                      ? 'text-emerald-700 dark:text-emerald-300'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }">
+                    Confere cada questão na hora ao clicar em Check
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="state.feedbackMode = 'end'; render();"
+                  class="text-left p-4 rounded-xl border transition ${
+                    state.feedbackMode === 'end'
+                      ? 'border-emerald-600 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600 text-slate-900 dark:text-slate-100'
+                  }"
+                >
+                  <div class="text-sm font-semibold">No Final</div>
+                  <div class="text-xs mt-1 ${
+                    state.feedbackMode === 'end'
+                      ? 'text-emerald-700 dark:text-emerald-300'
+                      : 'text-slate-500 dark:text-slate-400'
+                  }">
+                    Responde tudo primeiro e vê o relatório completo no fim
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div>
+                <div class="text-sm font-medium text-slate-800 dark:text-slate-200">Cronômetro</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Exibe tempo decorrido com opção de pausar</div>
+              </div>
+              <button
+                type="button"
+                onclick="state.timerEnabled = !state.timerEnabled; render();"
+                class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  state.timerEnabled
+                    ? 'bg-emerald-700 text-white border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-500'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                }"
+              >
+                ${state.timerEnabled ? "Ativado" : "Desativado"}
+              </button>
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="startNewQuiz()"
+                class="w-full py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm sm:text-base transition cursor-pointer"
+              >
+                Iniciar Novo Quiz
+              </button>
+            </div>
+          </section>
+          ${renderBankSection()}
+        </main>
+      `;
+    }
+
+    function renderQuizView() {
+      const q = state.activeQuestions[state.currentIndex];
+      const total = state.activeQuestions.length;
+      const selected = state.answers[q.id] || null;
+      const isChecked = Boolean(state.checked[q.id]);
+      const showImmediateFeedback = state.feedbackMode === "check" && isChecked;
+      const isCorrect = selected === q.gabarito;
+      const isLast = state.currentIndex === total - 1;
+      const answeredCount = Object.keys(state.answers).length;
+      const progressPct = Math.round(((state.currentIndex + 1) / total) * 100);
+
+
+      return `
+        <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 pb-28 space-y-5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span>Questão ${state.currentIndex + 1} de ${total} • #${String(q.numero).padStart(2, "0")}</span>
+              <span>${answeredCount}/${total} respondidas</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div
+                class="h-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-200"
+                style="width: ${progressPct}%"
+              ></div>
+            </div>
+          </div>
+
+          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">${q.area}</span>
+              <span>•</span>
+              <span>${q.assunto}</span>
+            </div>
+
+            ${
+              q.contexto
+                ? `
+                  <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-4 text-sm text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+                    ${q.contexto}
+                  </div>
+                `
+                : ""
+            }
+
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100 leading-relaxed whitespace-pre-line">
+              ${q.enunciado}
+            </h2>
+
+            <div class="space-y-2.5">
+              ${["A", "B", "C", "D", "E"]
+                .map((letter) => {
+                  const text = q.alternativas[letter];
+                  const isSelected = selected === letter;
+                  const isRightOption = q.gabarito === letter;
+
+                  let rowClass =
+                    "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-600 hover:bg-slate-50/70 dark:hover:bg-slate-800/60 text-slate-800 dark:text-slate-200";
+                  let badgeClass =
+                    "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700";
+
+                  if (showImmediateFeedback) {
+                    if (isRightOption) {
+                      rowClass =
+                        "border-emerald-500 dark:border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/45 text-slate-900 dark:text-slate-100";
+                      badgeClass =
+                        "bg-emerald-600 text-white border-emerald-600";
+                    } else if (isSelected && !isRightOption) {
+                      rowClass =
+                        "border-rose-400 dark:border-rose-500 bg-rose-50/80 dark:bg-rose-950/45 text-slate-900 dark:text-slate-100";
+                      badgeClass =
+                        "bg-rose-600 text-white border-rose-600";
+                    } else {
+                      rowClass =
+                        "border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slate-900 opacity-65 text-slate-700 dark:text-slate-400";
+                    }
+                  } else if (isSelected) {
+                    rowClass =
+                      "border-emerald-600 dark:border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-slate-900 dark:text-slate-100 ring-1 ring-emerald-600 dark:ring-emerald-500";
+                    badgeClass =
+                      "bg-emerald-600 text-white border-emerald-600";
+                  }
+
+                  const disabledAttr = showImmediateFeedback ? "disabled" : "";
+
+                  return `
+                    <button
+                      type="button"
+                      ${disabledAttr}
+                      onclick="handleSelectOption('${q.id}', '${letter}')"
+                      class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${rowClass} ${
+                        showImmediateFeedback ? "cursor-default" : "cursor-pointer"
+                      }"
+                    >
+                      <span class="w-7 h-7 rounded-lg border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${badgeClass}">
+                        ${letter}
+                      </span>
+                      <span class="text-sm sm:text-[15px] leading-relaxed flex-1">
+                        ${text}
+                      </span>
+                    </button>
+                  `;
+                })
+                .join("")}
+            </div>
+
+            ${
+              showImmediateFeedback
+                ? `
+                  <div class="rounded-xl border p-4 sm:p-5 space-y-2 ${
+                    isCorrect
+                      ? 'bg-emerald-50/70 dark:bg-emerald-950/35 border-emerald-200 dark:border-emerald-800/80'
+                      : 'bg-rose-50/70 dark:bg-rose-950/35 border-rose-200 dark:border-rose-800/80'
+                  }">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-bold ${
+                        isCorrect
+                          ? 'text-emerald-900 dark:text-emerald-200'
+                          : 'text-rose-900 dark:text-rose-200'
+                      }">
+                        ${isCorrect ? "Resposta correta" : `Resposta incorreta • Gabarito: ${q.gabarito}`}
+                      </span>
+                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+                        Gabarito: ${q.gabarito}
+                      </span>
+                    </div>
+                    <p class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      ${q.comentario}
+                    </p>
+                  </div>
+                `
+                : ""
+            }
+          </article>
+        </main>
+
+        <nav
+          aria-label="Barra de navegação da questão"
+          class="fixed bottom-0 inset-x-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-t border-slate-200 dark:border-slate-800 z-20"
+          style="padding-bottom: env(safe-area-inset-bottom, 0px);"
+        >
+          <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="handlePrev()"
+              ${state.currentIndex === 0 ? "disabled" : ""}
+              class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold transition ${
+                state.currentIndex === 0
+                  ? "text-slate-300 dark:text-slate-600 border-slate-200 dark:border-slate-800 cursor-not-allowed"
+                  : "text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              }"
+            >
+              Voltar
+            </button>
+
+            <div class="flex items-center gap-2.5">
+              ${
+                state.feedbackMode === "check"
+                  ? `
+                    <button
+                      type="button"
+                      onclick="handleCheck()"
+                      ${!selected || isChecked ? "disabled" : ""}
+                      class="px-5 py-2.5 rounded-xl border text-sm font-semibold transition ${
+                        !selected || isChecked
+                          ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-800 cursor-not-allowed"
+                          : "bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-900 dark:text-slate-100 border-emerald-600 dark:border-emerald-500 cursor-pointer"
+                      }"
+                    >
+                      ${isChecked ? "Conferida" : "Check"}
+                    </button>
+                  `
+                  : ""
+              }
+
+              <button
+                type="button"
+                onclick="handleNextOrFinish()"
+                class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold transition cursor-pointer"
+              >
+                ${isLast ? "Finalizar" : "Próxima"}
+              </button>
+            </div>
+          </div>
+        </nav>
+      `;
+    }
+
+    function buildDiagnosticReport(res) {
+      const areaStats = res.areas.map((a) => ({
+        ...a,
+        pct: a.total > 0 ? Math.round((a.acertos / a.total) * 100) : 0
+      }));
+
+      const strengths = areaStats
+        .filter((a) => a.pct >= 75)
+        .sort((a, b) => b.pct - a.pct);
+
+      const weaknesses = areaStats
+        .filter((a) => a.pct < 75)
+        .sort((a, b) => a.pct - b.pct);
+
+      const recommendations = [];
+      if (weaknesses.length > 0) {
+        const focusAreas = weaknesses.slice(0, 2).map((w) => w.area).join(" e ");
+        recommendations.push(
+          `Priorize revisões curtas e blocos direcionados em ${focusAreas}, onde o aproveitamento ficou abaixo de 75%.`
+        );
+      } else {
+        recommendations.push(
+          "Excelente consistência geral em todas as áreas deste simulado; mantenha o ritmo com quizzes mistos cronometrados."
+        );
+      }
+
+      if (Array.isArray(state.history) && state.history.length > 0) {
+        const recent = state.history.slice(0, 3);
+        const avgPct = Math.round(
+          recent.reduce((acc, s) => acc + (Number(s.percentual) || 0), 0) / recent.length
+        );
+        recommendations.push(
+          `Nos últimos ${recent.length} simulado(s) concluído(s), sua média de aproveitamento ficou em ${avgPct}%.`
+        );
+      }
+
+      if (res.emBranco > 0) {
+        recommendations.push(
+          `Você deixou ${res.emBranco} questão(ões) em branco: no Vestibulinho Etec, não há desconto por erro, então vale sempre marcar a alternativa mais plausível.`
+        );
+      }
+
+      return {
+        areaStats,
+        strengths,
+        weaknesses,
+        recommendations
+      };
+    }
+
+    function renderResultsView() {
+      const res = calculateQuizSummary();
+      const diag = buildDiagnosticReport(res);
+      const historyList = Array.isArray(state.history) ? state.history : [];
+      const totalHistHits = historyList.reduce((acc, s) => acc + (Number(s.hits) || 0), 0);
+      const totalHistMisses = historyList.reduce((acc, s) => acc + (Number(s.misses) || 0), 0);
+
+      return `
+        <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8 space-y-6">
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Relatório Final e Diagnóstico
+                </div>
+                <h1 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-1">
+                  Resultado do Simulado
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                  ${state.activeTitle}${
+                    state.timerEnabled ? ` • Tempo: ${formatSeconds(state.timerSeconds)}` : ""
+                  }${state.lastCompletedAt ? ` • Concluído em ${formatDateTimePtBr(state.lastCompletedAt)}` : ""}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                ${
+                  res.erradasOuBranco > 0
+                    ? `
+                      <button
+                        type="button"
+                        onclick="retryMissedQuestions()"
+                        class="px-3.5 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-100 dark:hover:bg-rose-950 text-rose-800 dark:text-rose-200 text-xs sm:text-sm font-semibold transition cursor-pointer"
+                      >
+                        Refazer Erradas (${res.erradasOuBranco})
+                      </button>
+                    `
+                    : ""
+                }
+                <button
+                  type="button"
+                  onclick="goToSetupPreservingProgress()"
+                  class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition cursor-pointer"
+                >
+                  Novo Quiz
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Acertos</div>
+                <div class="text-xl font-bold text-slate-900 dark:text-slate-100 mt-1">${res.acertos} / ${res.total}</div>
+              </div>
+              <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                <div class="text-xs text-emerald-700 dark:text-emerald-300">Aproveitamento</div>
+                <div class="text-xl font-bold text-emerald-800 dark:text-emerald-200 mt-1">${res.percentual}%</div>
+              </div>
+              <div class="p-4 rounded-xl bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70">
+                <div class="text-xs text-rose-700 dark:text-rose-300">Erros</div>
+                <div class="text-xl font-bold text-rose-800 dark:text-rose-200 mt-1">${res.erros}</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Em branco</div>
+                <div class="text-xl font-bold text-slate-700 dark:text-slate-300 mt-1">${res.emBranco}</div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-2.5">
+              <h2 class="text-sm font-semibold text-slate-800 dark:text-slate-200">Desempenho por área</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${diag.areaStats
+                  .map(
+                    (item) => `
+                      <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                        <div class="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-200 gap-2">
+                          <span class="truncate">${item.area}</span>
+                          <span class="shrink-0">${item.acertos}/${item.total} (${item.pct}%)</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 mt-2 overflow-hidden">
+                          <div class="h-full bg-emerald-600 dark:bg-emerald-500 rounded-full" style="width: ${item.pct}%"></div>
+                        </div>
+                      </div>
+                    `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/50 dark:bg-emerald-950/25 p-4 space-y-2">
+                <h3 class="text-xs sm:text-sm font-bold text-emerald-900 dark:text-emerald-200">
+                  Pontos Fortes (≥ 75%)
+                </h3>
+                ${
+                  diag.strengths.length > 0
+                    ? `<ul class="text-xs text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+                        ${diag.strengths
+                          .map((s) => `<li><strong>${s.area}:</strong> ${s.acertos}/${s.total} (${s.pct}%)</li>`)
+                          .join("")}
+                      </ul>`
+                    : `<p class="text-xs text-slate-600 dark:text-slate-400">Continue avançando nos blocos para consolidar áreas com ≥ 75% de acerto.</p>`
+                }
+              </div>
+
+              <div class="rounded-xl border border-amber-200/90 dark:border-amber-800/60 bg-amber-50/60 dark:bg-amber-950/25 p-4 space-y-2">
+                <h3 class="text-xs sm:text-sm font-bold text-amber-900 dark:text-amber-200">
+                  Pontos Fracos / O que Reforçar (&lt; 75%)
+                </h3>
+                ${
+                  diag.weaknesses.length > 0
+                    ? `<ul class="text-xs text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+                        ${diag.weaknesses
+                          .map((w) => `<li><strong>${w.area}:</strong> ${w.acertos}/${w.total} (${w.pct}%)</li>`)
+                          .join("")}
+                      </ul>`
+                    : `<p class="text-xs text-slate-600 dark:text-slate-400">Nenhuma área abaixo de 75% neste simulado.</p>`
+                }
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                  Recomendações de Estudo e Histórico de Simulados
+                </h3>
+                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                  ${historyList.length} simulado(s) • ${totalHistHits} acertos • ${totalHistMisses} erros
+                </span>
+              </div>
+              <ul class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-4">
+                ${diag.recommendations.map((rec) => `<li>${rec}</li>`).join("")}
+              </ul>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 px-1">
+              Gabarito Comentado
+            </h2>
+
+            ${res.detalhadas
+              .map(({ q, respostaUsuario, acertou }) => {
+                const badge = acertou
+                  ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Correta</span>`
+                  : respostaUsuario
+                    ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Incorreta</span>`
+                    : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Em branco</span>`;
+
+                return `
+                  <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-sm font-bold text-slate-900 dark:text-slate-100">
+                          Questão ${String(q.numero).padStart(2, "0")}
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">• ${q.area} — ${q.assunto}</span>
+                      </div>
+                      ${badge}
+                    </div>
+
+                    <p class="text-sm text-slate-800 dark:text-slate-200 leading-relaxed whitespace-pre-line">${q.enunciado}</p>
+
+                    <div class="text-xs sm:text-sm space-y-1 pt-1">
+                      <div class="text-slate-700 dark:text-slate-300">
+                        <strong>Sua resposta:</strong> ${
+                          respostaUsuario
+                            ? `(${respostaUsuario}) ${q.alternativas[respostaUsuario]}`
+                            : "Não respondida"
+                        }
+                      </div>
+                      <div class="text-emerald-800 dark:text-emerald-300">
+                        <strong>Gabarito:</strong> (${q.gabarito}) ${q.alternativas[q.gabarito]}
+                      </div>
+                    </div>
+
+                    <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 p-3.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      ${q.comentario}
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")}
+          </section>
+        </main>
+      `;
+    }
+
+    function renderHistoryView() {
+      const sessions = Array.isArray(state.history) ? state.history : [];
+      const totalHits = sessions.reduce((sum, s) => sum + (Number(s.hits) || 0), 0);
+      const totalMisses = sessions.reduce((sum, s) => sum + (Number(s.misses) || 0), 0);
+
+      return `
+        <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-6 sm:py-8 space-y-5">
+          <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
+                  Histórico de Simulados Concluídos
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  Cada simulado terminado fica registrado com nome, data/hora, quantidade de acertos e erros.
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  type="button"
+                  onclick="goToSetupPreservingProgress()"
+                  class="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  Voltar
+                </button>
+                ${
+                  sessions.length > 0
+                    ? `
+                      <button
+                        type="button"
+                        onclick="clearAccumulatedHistory()"
+                        class="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-xs sm:text-sm font-semibold text-rose-800 dark:text-rose-200 hover:bg-rose-100 dark:hover:bg-rose-950 cursor-pointer"
+                      >
+                        Limpar Histórico
+                      </button>
+                    `
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Simulados concluídos</div>
+                <div class="text-lg font-bold text-slate-900 dark:text-slate-100 mt-0.5">${sessions.length}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70">
+                <div class="text-xs text-emerald-700 dark:text-emerald-300">Total de acertos</div>
+                <div class="text-lg font-bold text-emerald-800 dark:text-emerald-200 mt-0.5">${totalHits}</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/35 border border-rose-200 dark:border-rose-800/70">
+                <div class="text-xs text-rose-700 dark:text-rose-300">Total de erros</div>
+                <div class="text-lg font-bold text-rose-800 dark:text-rose-200 mt-0.5">${totalMisses}</div>
+              </div>
+            </div>
+
+            ${
+              sessions.length === 0
+                ? `<div class="p-6 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-sm text-slate-500 dark:text-slate-400">
+                    Nenhum simulado concluído ainda. Finalize um simulado para registrar o simulado, a data/hora, os acertos e os erros.
+                  </div>`
+                : `<div class="space-y-2.5">
+                    ${sessions
+                      .map((session) => {
+                        const canReopen = Array.isArray(session.questionIds) && session.questionIds.length > 0;
+                        return `
+                          <div class="p-3.5 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <div class="min-w-0 flex-1 space-y-0.5">
+                              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-words">
+                                ${session.title}
+                              </div>
+                              <div class="text-xs text-slate-500 dark:text-slate-400">
+                                Realizado em ${formatDateTimePtBr(session.completedAt)}${
+                                  session.total
+                                    ? ` • ${session.percentual ?? Math.round(((session.hits || 0) / session.total) * 100)}% (${session.total} questões)`
+                                    : ""
+                                }
+                              </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2 sm:shrink-0 text-xs font-mono">
+                              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-semibold">
+                                ${session.hits} acerto${session.hits === 1 ? "" : "s"}
+                              </span>
+                              <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-semibold">
+                                ${session.misses} erro${session.misses === 1 ? "" : "s"}
+                              </span>
+                              ${
+                                canReopen
+                                  ? `
+                                    <button
+                                      type="button"
+                                      onclick="inspectHistorySession('${session.id}')"
+                                      class="font-sans px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium cursor-pointer"
+                                    >
+                                      Ver relatório
+                                    </button>
+                                  `
+                                  : ""
+                              }
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join("")}
+                  </div>`
+            }
+          </section>
+        </main>
+      `;
+    }
+
+    function render() {
+      const appEl = document.getElementById("app");
+      if (!appEl) return;
+
+      try {
+        let contentHtml = "";
+        if (state.view === "setup") {
+          contentHtml = renderSetupView();
+        } else if (state.view === "quiz") {
+          contentHtml = renderQuizView();
+        } else if (state.view === "results") {
+          contentHtml = renderResultsView();
+        } else if (state.view === "history") {
+          contentHtml = renderHistoryView();
+        }
+
+        appEl.innerHTML = `
+          ${renderHeader()}
+          ${contentHtml}
+        `;
+      } catch (err) {
+        appEl.innerHTML = `
+          <main class="flex-1 max-w-xl w-full mx-auto px-4 py-12">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-800 p-6 space-y-2">
+              <h1 class="text-base font-bold text-rose-800 dark:text-rose-300">Erro ao renderizar a interface</h1>
+              <p class="text-xs text-slate-600 dark:text-slate-400 font-mono">${err && err.message ? err.message : String(err)}</p>
+            </div>
+          </main>
+        `;
+      }
+    }
+
+    initTheme();
+    refreshSavedSessionMeta();
+    loadEmbeddedExams();
+    rebuildExams();
+    render();
+    initBank();
+  </script>
+</body>
+</html>
