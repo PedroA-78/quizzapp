@@ -1,0 +1,288 @@
+{
+  "versao": 1,
+  "id": "1SEM_2024",
+  "titulo": "1º Semestre 2024",
+  "exame": "10/12/2023",
+  "prova": "Vestibulinho Etec - 1º Semestre 2024 (Exame 10/12/2023)",
+  "totalQuestoes": 50,
+  "textosBase": {},
+  "questoes": [
+    {
+      "id": "ETEC-2024-1S-Q01",
+      "numero": 1,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Amazônia Internacional, Região Norte e Amazônia Legal",
+      "contexto": "Mapa mostrando a Região Norte (7 estados destacados com contorno espesso), a Amazônia Legal (8 estados completos: AC, AM, AP, MT, PA, RO, RR, TO, além de parte do MA) e a Amazônia Internacional abrangendo países vizinhos.",
+      "enunciado": "Com base no texto e com o auxílio do mapa, é correto afirmar que",
+      "alternativas": {
+        "A": "a Amazônia Internacional é administrada pelo Instituto Brasileiro de Geografia e Estatística (IBGE).",
+        "B": "os estados da Região Norte do Brasil estão totalmente inseridos na Amazônia Legal.",
+        "C": "o estado do Maranhão, por pertencer à Região Norte, faz parte da Amazônia Legal.",
+        "D": "a bacia hidrográfica do Amazonas engloba todos os rios da América do Sul.",
+        "E": "o Bioma Amazônia se estende da Venezuela até o sul da Argentina."
+      },
+      "gabarito": "B",
+      "comentario": "A Região Norte é composta por sete estados (AC, AM, AP, PA, RO, RR, TO), e todos eles integram integralmente a Amazônia Legal. O Maranhão pertence ao Nordeste (parte dele está na Amazônia Legal). Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q02",
+      "numero": 2,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Delimitação e abrangência da Amazônia Legal",
+      "contexto": "Texto e mapa sobre Amazônia Internacional, Bacia Amazônica, Bioma Amazônia, Região Norte e Amazônia Legal.",
+      "enunciado": "A Amazônia Legal",
+      "alternativas": {
+        "A": "abrange todos os estados da Região Centro-Oeste do Brasil.",
+        "B": "localiza-se totalmente no hemisfério sul da Terra.",
+        "C": "engloba a maior parte do Bioma Amazônia.",
+        "D": "inclui todas as reservas indígenas existentes no Brasil.",
+        "E": "avança sobre o polígono das secas, no Nordeste brasileiro."
+      },
+      "gabarito": "C",
+      "comentario": "A Amazônia Legal foi instituída por lei para fins de planejamento e desenvolvimento regional e abrange a maior parte do Bioma Amazônia no Brasil (além de porções de Cerrado e Pantanal). Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q03",
+      "numero": 3,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Estratos da Floresta Amazônica: igapó, várzea e terra firme",
+      "contexto": null,
+      "enunciado": "Apesar de ser um maciço florestal contínuo, a Floresta Amazônica, por sua grande extensão, é composta por estratos, cada um com características que os diferenciam uns dos outros.\n\nEla está subdivida em",
+      "alternativas": {
+        "A": "floresta aciculifoliada, mata de transição e mata ciliar.",
+        "B": "mata de igapó, mata de várzea e mata de terra firme.",
+        "C": "restinga, campos limpos e mata dos cocais.",
+        "D": "pantanal, cerrado e floresta de araucária.",
+        "E": "caatinga, campos sujos e manguezais."
+      },
+      "gabarito": "B",
+      "comentario": "A Floresta Amazônica costuma ser subdividida em mata de igapó (permanentemente inundada), mata de várzea (inundada periodicamente) e mata de terra firme (não inundada). Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q04",
+      "numero": 4,
+      "area": "Biologia e Saúde",
+      "assunto": "Características fitofisionômicas do Bioma Amazônia",
+      "contexto": null,
+      "enunciado": "Considerando o tipo de vegetação, é correto afirmar que o Bioma Amazônia se caracteriza, principalmente, por apresentar",
+      "alternativas": {
+        "A": "gramíneas e plantas arbustivas; árvores de pequeno e médio porte, com folhas transformadas em espinhos para diminuir a transpiração e caules suculentos que armazenam água.",
+        "B": "plantas, que se desenvolvem em solos lamacentos e salgados, com troncos finos, cujas raízes se adaptam à fixação e se elevam à superfície para permitir a respiração.",
+        "C": "plantas herbáceas e arbustivas que compõem os campos; árvores de médio porte, geralmente com troncos grossos e retorcidos, folhas de superfície reduzida e raízes profundas.",
+        "D": "árvores de médio e grande porte, com folhas largas e perenes; vários tipos de flores e frutos; além de diversos tipos de arbustos, trepadeiras, cipós e planta epífitas.",
+        "E": "gramíneas; plantas herbáceas; leguminosas; algumas árvores de pequeno porte; além da presença de matas ciliares e algumas árvores decíduas."
+      },
+      "gabarito": "D",
+      "comentario": "A floresta ombrófila densa amazônica destaca-se por árvores de médio e grande porte, folhas largas e perenes (latifoliada e perenifólia), grande diversidade de flores/frutos, cipós, trepadeiras e epífitas. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q05",
+      "numero": 5,
+      "area": "Língua Portuguesa",
+      "assunto": "Leitura e interpretação de texto poético (Canção pra Amazônia)",
+      "contexto": "Letra de 'Canção pra Amazônia', de Nando Reis e Carlos Rennó, abordando desmatamento, queimadas, povos indígenas e o caráter único da floresta.",
+      "enunciado": "Segundo a letra da canção,",
+      "alternativas": {
+        "A": "a falta de mobilização dos povos originários para proteger os biomas mencionados resulta do curto período de convivência com a floresta.",
+        "B": "a destruição da Floresta Amazônica gera prejuízos à vida animal e à vegetal, amenizando os impactos na vida e na cultura daqueles que a habitam.",
+        "C": "os povos originários aliaram-se recentemente aos guardiões da floresta, quando houve um recrudescimento trágico do desmatamento.",
+        "D": "a Amazônia é alvo de exploração pelo caráter único de suas riquezas, ação facilitada pela ausência de medidas efetivas de proteção.",
+        "E": "os ataques à Floresta Amazônica, além de esporádicos, acarretam consequências reversíveis e restritas à fauna local."
+      },
+      "gabarito": "D",
+      "comentario": "O texto aponta que a Amazônia é 'sem igual, sem plano B nem clone' e sofre com omissão, ação errônea e exploração predatória. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q06",
+      "numero": 6,
+      "area": "Língua Portuguesa",
+      "assunto": "Coesão, conectivos e pontuação na letra da canção",
+      "contexto": "Trechos da canção com 'porém' (v. 5), 'pois' (v. 8), 'todavia' (v. 9), 'seus' (v. 24), 'eles' (v. 25) e 'que' (v. 7 e v. 8).",
+      "enunciado": "Sobre os recursos gramaticais utilizados na construção do texto, é correto afirmar que",
+      "alternativas": {
+        "A": "os termos \"porém\" (v. 5), \"pois\" (v. 8) e \"todavia\" (v. 9) têm o mesmo sentido.",
+        "B": "os pronomes \"seus\" (v. 24) e \"eles\" (v. 25) se referem à mesma ideia, mencionada anteriormente no texto.",
+        "C": "os dois-pontos, utilizados nos versos 4 e 9, introduzem uma justificativa para os fatos apresentados.",
+        "D": "o vocábulo \"que\", nos versos 7 e 8, retoma \"mundo\" e \"vida\" respectivamente.",
+        "E": "os pronomes \"seu\" (v. 17) e \"deles\" (v. 21) antecipam uma informação posteriormente apresentada no texto."
+      },
+      "gabarito": "B",
+      "comentario": "Tanto 'seus' ('seus empecilhos', v. 24) quanto 'eles' ('eles não pensam', v. 25) retomam os agentes da invasão e destruição ('levas de peões de poderosos'). Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q07",
+      "numero": 7,
+      "area": "Língua Portuguesa",
+      "assunto": "Figuras de linguagem: paronomásia e outras relações semânticas",
+      "contexto": "Análise de recursos expressivos nos versos 3, 6, 12, 19 e 25 da 'Canção pra Amazônia'.",
+      "enunciado": "Na letra dessa canção, ocorre",
+      "alternativas": {
+        "A": "metáfora no trecho \"contra trator, corrente, motosserra\", verso 03, pois os objetos listados simbolizam a superação da floresta contra as ameaças externas.",
+        "B": "antítese entre \"beleza\" e \"valor\", verso 6, pois são termos de sentido oposto.",
+        "C": "paronomásia no excerto \"tanta insânia e tanta insônia\", verso 12, pois se aproximam termos com sons semelhantes e sentidos diferentes.",
+        "D": "paradoxo em \"nos últimos e trágicos decênios\", verso 19, pois o conceito de \"trágico\" anula a ideia de novidade, expressa pelo termo \"últimos\".",
+        "E": "personificação na passagem \"eles não pensam\", verso 25, pois se atribui a capacidade de pensar a seres inanimados."
+      },
+      "gabarito": "C",
+      "comentario": "'Insânia' (loucura/desvario) e 'insônia' (falta de sono) têm sonoridade parecida e significados distintos, caracterizando paronomásia. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q08",
+      "numero": 8,
+      "area": "Biologia e Saúde",
+      "assunto": "Respiração celular aeróbica em vertebrados aquáticos",
+      "contexto": "Animais citados: pirarucu, poraquê, arraia, tucunaré, peixe-boi e boto-cor-de-rosa (reunindo peixes ósseos, peixe cartilaginoso e mamíferos aquáticos).",
+      "enunciado": "Nos rios que cortam a Floresta Amazônica, são encontradas várias espécies de vertebrados, como, por exemplo, o pirarucu, o poraquê (peixe elétrico), a arraia (ou raia), o tucunaré, o peixe-boi e o boto-cor-de-rosa. Este último é conhecido por ser personagem de uma lenda do folclore brasileiro.\n\nCom relação a todos os animais citados, é correto afirmar que",
+      "alternativas": {
+        "A": "realizam as trocas gasosas por meio de um par de pulmões do tipo alveolar com paredes muito delgadas.",
+        "B": "conseguem manter a temperatura corporal constante apesar de alterações da temperatura ambiental.",
+        "C": "dependem de oxigênio, que é usado na oxidação de moléculas orgânicas, como a glicose, a fim de obter energia.",
+        "D": "apresentam fecundação externa, com desenvolvimento indireto por meio de fase larval, seguida de metamorfose.",
+        "E": "possuem bexiga natatória, que é um órgão responsável pela manutenção do equilíbrio hidrostático."
+      },
+      "gabarito": "C",
+      "comentario": "Todos esses vertebrados realizam respiração celular aeróbica, utilizando O₂ na oxidação de compostos orgânicos para gerar ATP. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q09",
+      "numero": 9,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Mercado de crédito de carbono e Floresta Amazônica",
+      "contexto": "Texto sobre a extensão da Floresta Amazônica (~670 milhões de hectares, ~60% no Brasil) e o funcionamento do mercado de créditos de carbono.",
+      "enunciado": "De acordo com o texto, é correto afirmar que",
+      "alternativas": {
+        "A": "a floresta Amazônica brasileira tem 670 milhões de hectares.",
+        "B": "a maior floresta tropical do mundo está localizada totalmente em território brasileiro.",
+        "C": "o Brasil pode comprar créditos de carbono para custear a Floresta Amazônica.",
+        "D": "países que emitem gases do efeito estufa em excesso podem adquirir créditos de carbono como forma de compensação.",
+        "E": "cada tonelada de gases do efeito estufa não emitida, como dióxido de carbono e metano, equivale a 1 crédito de carbono."
+      },
+      "gabarito": "D",
+      "comentario": "O texto informa que países ou empresas que emitem gases do efeito estufa em excesso podem comprar créditos de carbono como compensação. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q10",
+      "numero": 10,
+      "area": "Matemática",
+      "assunto": "Notação científica e multiplicação de potências de base 10",
+      "contexto": "Números destacados em negrito no texto: 1 (crédito por 1 t de CO₂), 21 (créditos por 1 t de CH₄), 30 (créditos/ha), 40 bilhões (4 × 10¹⁰ t de CO₂/ano) e 250% (crescimento em 5 anos).",
+      "enunciado": "Considere os números destacados em negrito no texto e assinale a alternativa que apresenta, em notação científica, o seu produto.",
+      "alternativas": {
+        "A": "1,0 × 10¹⁴",
+        "B": "1,0 × 10¹³",
+        "C": "1,0 × 10¹²",
+        "D": "1,0 × 10¹¹",
+        "E": "1,0 × 10¹⁰"
+      },
+      "gabarito": "A",
+      "comentario": "O produto dos valores destacados (1 × 21 × 30 × 40.000.000.000 × 250%) resulta em 1,0 × 10¹⁴ em notação científica. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q11",
+      "numero": 11,
+      "area": "Matemática",
+      "assunto": "Porcentagem e estimativa de créditos de carbono na Amazônia brasileira",
+      "contexto": "Total da Amazônia ≈ 670 milhões de hectares; parte brasileira ≈ 60%; estimativa de 30 créditos de carbono por hectare.",
+      "enunciado": "De acordo com o texto, a quantidade de créditos de carbono gerada pela parte brasileira da Floresta Amazônica seria, aproximadamente, de",
+      "alternativas": {
+        "A": "402 milhões.",
+        "B": "402 bilhões.",
+        "C": "670 milhões.",
+        "D": "12 060 bilhões.",
+        "E": "12 060 milhões."
+      },
+      "gabarito": "E",
+      "comentario": "Área brasileira = 0,60 × 670 milhões = 402 milhões de hectares. Multiplicando por 30 créditos/ha: 402 × 30 = 12.060 milhões de créditos. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q12",
+      "numero": 12,
+      "area": "História e Ciências Humanas",
+      "assunto": "Expansão territorial colonial, missões e bandeirantismo (1550–1720)",
+      "contexto": "Mapa 'Expedições Bandeirantes (1550-1720)' exibindo a Linha de Tordesilhas, missões portuguesas e espanholas e rotas de apresamento indígena.",
+      "enunciado": "O mapa representa diferentes movimentos de ocupação de parte da América do Sul, cujo território foi disputado por Espanha e Portugal nos dois primeiros séculos da colonização europeia.\n\nDe acordo com a representação, é correto afirmar que",
+      "alternativas": {
+        "A": "as missões jesuíticas não só demarcavam os limites entre as possessões espanhola e portuguesa, mas também garantiam a posse da Amazônia para a Espanha.",
+        "B": "a ocupação da América Portuguesa ocorreu na costa atlântica, em detrimento da região da Amazônia, que permaneceu despovoada até o final do século XVII.",
+        "C": "a integração da Amazônia ao território da colônia portuguesa está relacionada à presença de missões jesuíticas e de expedições para escravização de indígenas.",
+        "D": "as expedições de apresamento se estabeleceram na Amazônia Espanhola, e, de lá, partiram para o leste a fim de escravizar os indígenas que viviam na colônia portuguesa.",
+        "E": "a presença de missões jesuíticas portuguesas na Amazônia indica que essa região pertencia a Portugal, de acordo com os tratados internacionais vigentes no período colonial."
+      },
+      "gabarito": "C",
+      "comentario": "A atuação de missões religiosas e de expedições sertanistas/de apresamento contribuiu para a ocupação e integração efetiva da Amazônia à América Portuguesa para além de Tordesilhas. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q13",
+      "numero": 13,
+      "area": "Matemática",
+      "assunto": "Geometria analítica / plano cartesiano: distância entre dois pontos",
+      "contexto": "Deslocamentos a partir de P(0, 0): 6 km Leste (+6) e 16 km Sul (-16) até a clareira; depois 10 km Leste (+10) e 4 km Norte (+4) até o acampamento A.",
+      "enunciado": "Suponha que um caçador mal-intencionado seja perseguido pelo Curupira. Ele parte de um ponto P na floresta, caminha 6 km a leste e 16 km para sul, quando percebe que está em uma clareira. Para sair da floresta, ele então caminha 10 km para leste e 4 km para o norte, chegando ao acampamento A.\n\nLogo, é correto afirmar que a distância (em linha reta), em quilômetros, entre o ponto P e o acampamento A, é igual a",
+      "alternativas": {
+        "A": "18.",
+        "B": "20.",
+        "C": "26.",
+        "D": "28.",
+        "E": "32."
+      },
+      "gabarito": "B",
+      "comentario": "Deslocamento total no eixo Leste-Oeste: 6 + 10 = 16 km. Deslocamento líquido no eixo Norte-Sul: 16 km (sul) - 4 km (norte) = 12 km. Distância em linha reta: √(16² + 12²) = √(256 + 144) = √400 = 20 km. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q14",
+      "numero": 14,
+      "area": "Língua Portuguesa",
+      "assunto": "Função social do gênero lenda / tradição folclórica",
+      "contexto": "Texto sobre lendas amazônicas (Curupira, Saci, Matinta Pereira) transmitidas de geração em geração para passar valores e saberes.",
+      "enunciado": "Com base no texto, o gênero textual abordado cumpre a função social de",
+      "alternativas": {
+        "A": "colocar em destaque a revolução promovida pela tecnologia digital, já que essa mudança padroniza e limita a forma de aprender do estudante.",
+        "B": "debater sobre os movimentos migratórios, cada vez maiores no nosso país, os quais prejudicam o surgimento de culturas novas na sociedade.",
+        "C": "discutir as mudanças no núcleo familiar devido à dedicação exclusiva dos responsáveis a atividades profissionais, prejudicando a comunicação com as gerações mais jovens.",
+        "D": "valorizar as identidades construídas ao longo do tempo, ao perceber que muitas pessoas passaram pelo mundo, deixando ensinamentos e experiências.",
+        "E": "visualizar as mudanças laborais, uma vez que está cada vez mais fácil conseguir um trabalho formal na área de caça, pesca e apreensão de animais em áreas protegidas."
+      },
+      "gabarito": "D",
+      "comentario": "A transmissão de lendas entre gerações preserva memórias, valores e identidades construídas historicamente. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q15",
+      "numero": 15,
+      "area": "História e Ciências Humanas",
+      "assunto": "Fontes históricas orais na tradição folclórica",
+      "contexto": "Trecho indicando que as histórias e ensinamentos são repassados de geração em geração, de boca em boca.",
+      "enunciado": "De acordo com o texto, os ensinamentos e as histórias dos povos da Região Amazônica são transmitidos por meio de fontes",
+      "alternativas": {
+        "A": "escritas.",
+        "B": "iconográficas.",
+        "C": "materiais.",
+        "D": "orais.",
+        "E": "arqueológicas."
+      },
+      "gabarito": "D",
+      "comentario": "Histórias contadas e repassadas 'de boca em boca' entre gerações constituem fontes orais. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q16",
+      "numero": 16,
+      "area": "Física",
+      "assunto": "Óptica geométrica: reflexão da luz na superfície de um lago",
+      "contexto": "Lenda de Naiá vendo a imagem da Lua refletida na superfície de um lago.",
+      "enunciado": "A formação da imagem da Lua, vista por Naiá, é justificada pelo fenômeno óptico da",
+      "alternativas": {
+        "A": "refração da luz, proveniente da Lua, no fundo do lago.",
+        "B": "ilusão de óptica criada pelo movimento das águas do lago.",
+        "C": "reflexão dos raios de luz, provenientes da Lua, pela superfície do lago.",
+        "D": "absorção dos raios de luz, provenientes da Lua, pela superfície do lago.",
+        "E": "projeção holográfica dos raios de luz, provenientes da Lua, na superfície do lago."
+      },
+      "gabarito": "C",
+      "comentario": "A imagem formada na superfície da água decorre da reflexão da luz proveniente da Lua. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2024-1S-Q17",
+      "numero": 17,
+      "area": "Biologia e Saúde",
+      "assunto": "Adaptações estruturais para flutuação e empuxo",
+      "contexto": "Folhas circulares da vitória-régia com compartimentos de ar que aumentam a flutuação na água.",
+      "enunciado": "A capacidade de flutuação
