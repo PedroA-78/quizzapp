@@ -24,6 +24,7 @@ quizzapp/
 │   ├── index.json      # Catálogo de provas disponíveis
 │   └── *.json          # Arquivos individuais com as questões
 └── README.md
+```
 
 
 ## Formato dos arquivos de prova (JSON)
