@@ -1,46 +1,63 @@
-# Simulado Vestibulinho Etec
+# QuizzApp
 
-Página única (`index.html`) que lê as provas da pasta `provas/`.
+Aplicação web interativa de página única para prática de questões, quizzes e simulados a partir de bancos de dados em formato JSON.
 
-## Publicar no GitHub Pages
-1. Suba o conteúdo desta pasta para um repositório.
-2. Settings > Pages > Branch `main`, pasta `/ (root)`.
+## Sobre o projeto
 
-## Adicionar uma prova
-1. Coloque o JSON da prova em `provas/` (ex.: `provas/etec-2027-1s.json`).
-2. Inclua uma linha em `provas/index.json`:
-   `{ "id": "2027_1S", "titulo": "1º Semestre 2027", "arquivo": "etec-2027-1s.json" }`
+O **QuizzApp** foi desenvolvido para oferecer um ambiente de estudos direto, organizado e responsivo no navegador, permitindo carregar diferentes cadernos de questões, acompanhar o progresso em tempo real e revisar o desempenho ao final de cada sessão.
 
-Sem mexer no repositório, também dá para usar o botão **Importar prova (JSON)** na tela inicial
-(fica guardada só no navegador daquele aparelho).
+## Funcionalidades
 
-## Formato de uma prova
-```json
+- **Múltiplos cadernos de questões:** Carregamento dinâmico via catálogo (`provas/index.json`) ou importação manual de arquivos `.json` diretamente pela interface.
+- **Modos de correção:** Feedback imediato após confirmar cada resposta (*Check*) ou exibição dos resultados apenas ao finalizar o simulado.
+- **Navegação e controle:** Barra de navegação rápida entre questões, cronômetro opcional com pausa e retomada, e opção para refazer apenas as questões erradas.
+- **Persistência local:** Salvamento automático da sessão em andamento e histórico cumulativo de acertos e erros por prova no `localStorage` do navegador.
+- **Relatório diagnóstico:** Resumo final de desempenho com análise por área e assunto, além de comentários explicativos por questão.
+- **Visual adaptável:** Suporte a tema claro e modo noturno.
+
+## Estrutura do projeto
+
+```text
+quizzapp/
+├── index.html          # Interface, estilos e lógica da aplicação
+├── provas/
+│   ├── index.json      # Catálogo de provas disponíveis
+│   └── *.json          # Arquivos individuais com as questões
+└── README.md
+
+
+## Formato dos arquivos de prova (JSON)
+
+Cada arquivo de questões segue uma estrutura padronizada para suportar textos-base compartilhados, contextos individuais, alternativas (A–E), gabarito e comentários:
+
+```text
 {
-  "id": "2027_1S",
-  "titulo": "1º Semestre 2027",
-  "exame": "29/11/2026",
-  "prova": "Vestibulinho Etec - 1º Semestre 2027",
-  "textosBase": { "T1": "Texto usado por várias questões" },
+  "id": "EXEMPLO_01",
+  "titulo": "Simulado Exemplo",
+  "exame": "01/01/2026",
+  "prova": "Descrição completa do caderno",
+  "textosBase": {
+    "T1": "Texto de apoio compartilhado entre múltiplas questões (opcional)"
+  },
   "questoes": [
     {
-      "id": "ETEC-2027-1S-Q01",
+      "id": "EX-Q01",
       "numero": 1,
       "area": "Matemática",
       "assunto": "Porcentagem",
       "contextoBase": "T1",
-      "contexto": "Complemento opcional desta questão",
-      "enunciado": "Texto da pergunta",
-      "alternativas": { "A": "...", "B": "...", "C": "...", "D": "...", "E": "..." },
+      "contexto": "Complemento específico da questão (opcional)",
+      "enunciado": "Enunciado da questão",
+      "alternativas": {
+        "A": "Alternativa A",
+        "B": "Alternativa B",
+        "C": "Alternativa C",
+        "D": "Alternativa D",
+        "E": "Alternativa E"
+      },
       "gabarito": "C",
-      "comentario": "Explicação"
+      "comentario": "Resolução ou comentário explicativo"
     }
   ]
 }
-```
-- Obrigatórios: `id` da prova, `questoes`, e em cada questão `id`, `enunciado`, `alternativas` (A a E) e `gabarito`.
-- `id` só aceita letras, números e `_ . : -`, e **não deve mudar** depois (o histórico usa esse id).
-- `contextoBase` e `textosBase` são opcionais.
 
-## Testar no computador
-`fetch` não funciona abrindo o arquivo direto (file://). Use um servidor local, ex.: `python3 -m http.server`, e abra http://localhost:8000.
