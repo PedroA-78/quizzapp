@@ -387,12 +387,6 @@ function renderExamFilterOptions() {
       return `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${cls}">${label}</span>`;
     }
 
-    function selectBankExam(id) {
-      state.bankSelectedId = id;
-      state.confirmRemoveId = null;
-      render();
-    }
-
     function renderBankSection() {
       let repoMsg;
       if (bankStatus.loading) {
@@ -409,47 +403,36 @@ function renderExamFilterOptions() {
         ? `<p class="text-xs text-amber-700 dark:text-amber-300">O navegador não permitiu guardar o banco: as provas importadas valem só até fechar a página.</p>`
         : "";
 
-      if (!EXAMS.some((e) => e.id === state.bankSelectedId)) {
-        state.bankSelectedId = EXAMS.length > 0 ? EXAMS[0].id : null;
-      }
-      const idx = EXAMS.findIndex((e) => e.id === state.bankSelectedId);
-      const exam = idx >= 0 ? EXAMS[idx] : null;
+      const rows = EXAMS.map((e, idx) => {
+        const removable = e.origem === "importada";
+        const confirming = state.confirmRemoveId === e.id;
+        return `
+                  <div class="flex items-center justify-between gap-2 px-3 py-2">
+                    <div class="min-w-0">
+                      <div class="text-xs sm:text-sm font-semibold text-slate-900 dark:text-slate-100 truncate">${e.titulo}</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400">${e.questoes.length} questões${e.exame ? " • Exame " + e.exame : ""}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${originBadge(e.origem)}
+                      ${removable ? `<button type="button" onclick="removeImportedExam(${idx})" class="px-2 py-0.5 rounded-lg border text-[11px] font-medium cursor-pointer ${
+                        confirming
+                          ? "border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200"
+                          : "border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                      }">${confirming ? "Confirmar" : "Remover"}</button>` : ""}
+                    </div>
+                  </div>`;
+      }).join("");
 
-      let picker;
-      if (!exam) {
-        picker = `<div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">${
-          bankStatus.loading ? "Carregando provas…" : "Nenhuma prova no banco ainda."
-        }</div>`;
-      } else {
-        const options = EXAMS.map((e) =>
-          `<option value="${e.id}" ${e.id === exam.id ? "selected" : ""}>${e.titulo} — ${e.questoes.length} questões</option>`
-        ).join("");
-        const removable = exam.origem === "importada";
-        const confirming = state.confirmRemoveId === exam.id;
-        picker = `
-            <div class="space-y-2">
-              <label for="bank-select" class="block text-xs font-medium text-slate-500 dark:text-slate-400">Provas no banco (${EXAMS.length})</label>
-              <select
-                id="bank-select"
-                onchange="selectBankExam(this.value)"
-                class="w-full rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 px-3 py-2.5 text-sm text-slate-900 dark:text-slate-100"
-              >${options}</select>
-              <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                <div class="min-w-0 space-y-0.5">
-                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100 break-words">${exam.titulo}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400">${exam.questoes.length} questões${exam.exame ? " • Exame " + exam.exame : ""} • id ${exam.id}</div>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  ${originBadge(exam.origem)}
-                  ${removable ? `<button type="button" onclick="removeImportedExam(${idx})" class="px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer ${
-                    confirming
-                      ? "border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-200"
-                      : "border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
-                  }">${confirming ? "Confirmar remoção" : "Remover"}</button>` : ""}
-                </div>
+      const picker = EXAMS.length === 0
+        ? `<div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">${
+            bankStatus.loading ? "Carregando provas…" : "Nenhuma prova no banco ainda."
+          }</div>`
+        : `
+            <div class="space-y-1.5">
+              <div class="text-xs font-medium text-slate-500 dark:text-slate-400">Provas no banco (${EXAMS.length})</div>
+              <div class="max-h-44 overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 divide-y divide-slate-200 dark:divide-slate-800">${rows}
               </div>
             </div>`;
-      }
 
       const report = (bankStatus.report || []).map((r) => `
               <li class="${r.ok ? (r.warn ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300") : "text-rose-700 dark:text-rose-300"}">${r.ok ? (r.warn ? "⚠ " : "✓ ") : "✗ "}${escapeHtml(r.text)}</li>`).join("");
@@ -541,7 +524,6 @@ function loadHistoryFromStorage() {
       sourceMode: "1SEM_2026",
       confirmRemoveId: null,
       confirmDeleteId: null,
-      bankSelectedId: null,
       customCount: 20,
       customExamFilter: "ALL",
       customAreaFilter: "ALL",
