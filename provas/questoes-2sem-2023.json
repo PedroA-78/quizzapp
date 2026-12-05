@@ -762,7 +762,7 @@
         "B": "30.",
         "C": "36.",
         "D": "42.",
-        "Ε": "210."
+        "E": "210."
       },
       "gabarito": "B",
       "comentario": "Há 7 destinos no total; fixando o Museu do Café como 1º, sobram 6 opções para a 2ª parada e 5 opções para a 3ª parada: 6 × 5 = 30 roteiros diferentes. Alternativa (B) correta."
@@ -824,7 +824,14 @@
       "area": "Física",
       "assunto": "Pressão atmosférica e variação de altitude",
       "contexto": null,
-      "enunciado": "Ao subir ou descer uma serra, como quando se viaja entre Santos e Paranapiacaba (distrito de Santo André, no alto da Serra do Mar), é bastante comum sentir a orelha entupir ou escutar sons abafados. Esse fenômeno, chamado autofonia, decorre da mudança de altitude. Quando a pressão atmosférica muda, é necessário que a pressão da orelha média se iguale à do meio externo. Em situações em que ocorre mudança rápida de pressão, é necessário um tempo para que as pressões se igualem e, enquanto isso não ocorre, sentimos a orelha entupir.\n\nSabendo que a pressão atmosférica é inversamente proporcional à altitude, ao partir de Paranapiacaba em direção ao Porto de Santos, podemos sentir a orelha entupir porque a altitude (1) e, por isso, a pressão da orelha média irá (II) (II) em relação ao seu valor no início da viagem.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.\n\n(I) | (II)\n(A) | diminui | aumentar\n(B) | diminui | diminuir\n(C) | diminui | se manter igual\n(D) | aumenta | diminuir\n(E) | aumenta | aumentar",
+      "enunciado": "Ao subir ou descer uma serra, como quando se viaja entre Santos e Paranapiacaba (distrito de Santo André, no alto da Serra do Mar), é bastante comum sentir a orelha entupir ou escutar sons abafados. Esse fenômeno, chamado autofonia, decorre da mudança de altitude. Quando a pressão atmosférica muda, é necessário que a pressão da orelha média se iguale à do meio externo. Em situações em que ocorre mudança rápida de pressão, é necessário um tempo para que as pressões se igualem e, enquanto isso não ocorre, sentimos a orelha entupir.\n\nSabendo que a pressão atmosférica é inversamente proporcional à altitude, ao partir de Paranapiacaba em direção ao Porto de Santos, podemos sentir a orelha entupir porque a altitude _(I)_ e, por isso, a pressão da orelha média irá _(II)_ em relação ao seu valor no início da viagem.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.",
+      "alternativas": {
+        "A": "diminui, aumentar",
+        "B": "diminui, diminuir",
+        "C": "diminui, se manter igual",
+        "D": "aumenta diminuir",
+        "E": "aumenta, aumentar"
+      },
       "gabarito": "A",
       "comentario": "Descendo de Paranapiacaba (serra) para o Porto de Santos (litoral), a altitude diminui; com menor altitude, a pressão atmosférica externa é maior, de modo que a pressão se eleva/aumenta em direção ao novo equilíbrio. Alternativa (A) correta."
     },
@@ -851,7 +858,14 @@
       "area": "Física",
       "assunto": "Termologia e hidrostática: dilatação térmica e densidade",
       "contexto": null,
-      "enunciado": "Uma das principais atrações turísticas da cidade de Boituva, no estado de São Paulo, é o passeio de balão de ar quente. O princípio de funcionamento desses balões está relacionado ao aumento ou à diminuição da densidade média do balão resultantes do resfriamento ou do aquecimento do ar em seu interior, respectivamente.\n\nDessa forma, para iniciar um passeio, o balonista deve (I) o ar no interior do balão. Assim, o ar irá se (II), ( ) a densidade média do balão e, consequentemente, fazendo-o subir.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.\n\n(I) | (II) | (III)\n(A) | aquecer | expandir | diminuindo\n(B) | resfriar | expandir | diminuindo\n(C) | aquecer | expandir | aumentando\n(D) | resfriar | contrair | aumentando\n(E) | aquecer | contrair | diminuindo",
+      "enunciado": "Uma das principais atrações turísticas da cidade de Boituva, no estado de São Paulo, é o passeio de balão de ar quente. O princípio de funcionamento desses balões está relacionado ao aumento ou à diminuição da densidade média do balão resultantes do resfriamento ou do aquecimento do ar em seu interior, respectivamente.\n\nDessa forma, para iniciar um passeio, o balonista deve (I) o ar no interior do balão. Assim, o ar irá se (II), (III) a densidade média do balão e, consequentemente, fazendo-o subir.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.",
+      "alternativas": {
+        "A": "aquecer, expandir, diminuindo",
+        "B": "resfriar, expandir, diminuindo",
+        "C": "aquecer, expandir, aumentando",
+        "D": "resfriar, contrair, aumentando",
+        "E": "aquecer, contrair, diminuindos"
+      },
       "gabarito": "A",
       "comentario": "Ao aquecer o ar interno, ele se expande, reduzindo a densidade média do conjunto em relação ao ar externo mais frio, gerando empuxo suficiente para subir. Alternativa (A) correta."
     },
