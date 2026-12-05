@@ -24,6 +24,11 @@
       "id": "1SEM_2024",
       "titulo": "1º Semestre 2024",
       "arquivo": "questoes-1sem-2024.json"
+    },
+    {
+      "id": "2SEM_2023",
+      "titulo": "2º Semestre 2023",
+      "arquivo": "questoes-2sem-2023.json"
     }
   ]
 }
