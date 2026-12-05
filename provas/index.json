@@ -39,11 +39,11 @@
       "id": "1SEM_2020",
       "titulo": "1º Semestre 2020",
       "arquivo": "questoes-1sem-2020.json"
-    }
+    },
     {
       "id": "2SEM_2019",
       "titulo": "2º Semestre 2019",
       "arquivo": "questoes-2sem-2019.json"
-    },
+    }
   ]
 }
