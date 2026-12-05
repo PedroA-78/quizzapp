@@ -205,7 +205,7 @@
         "A": "A recuperação de áreas degradadas e o esgotamento dos recursos naturais.",
         "B": "A destruição da camada de ozônio e a utilização de energia eólica.",
         "C": "A utilização de produtos biodegradáveis e a reciclagem de materiais.",
-        "D": "A potencialização ção do efeito estufa e a modificação de habitat.",
+        "D": "A potencialização do efeito estufa e a modificação de habitat.",
         "E": "A diminuição de mananciais e a extinção de espécies."
       },
       "gabarito": "C",
@@ -234,16 +234,16 @@
       "area": "Química",
       "assunto": "Fórmulas químicas, elementos e átomos",
       "contexto": null,
-      "enunciado": "A Companhia Ambiental do Estado de São Paulo (CETESB) é a agência do Governo do Estado responsável pelo controle, pela fiscalização, pelo monitoramento e pelo licenciamento de atividades geradoras de poluição.\n\nEm relação à qualidade do ar, há monitoramento automático para a avaliação de $SO_{2}$ de material particulado inalável $(MP_{10})$ de ozônio (O3), de óxidos de nitrogênio (NO e $NO_{2}-NOx)$, de monóxido de carbono (CO) e de hidrocarbonetos não-metânicos (NMHC); além disso, monitoram-se os parâmetros meteorológicos, como direção e velocidade do vento, temperatura e umidade relativa do ar.\n\n<https://tinyurl.com/496kkmmb> Acesso em: 01.03.23. Adaptado.\n\nEntre as substâncias monitoradas pela CETESB, temos o",
+      "enunciado": "A Companhia Ambiental do Estado de São Paulo (CETESB) é a agência do Governo do Estado responsável pelo controle, pela fiscalização, pelo monitoramento e pelo licenciamento de atividades geradoras de poluição.\n\nEm relação à qualidade do ar, há monitoramento automático para a avaliação de SO₂ de material particulado inalável (MP₁₀) de ozônio (O₃), de óxidos de nitrogênio (NO e NO₂ - NOx), de monóxido de carbono (CO) e de hidrocarbonetos não-metânicos (NMHC); além disso, monitoram-se os parâmetros meteorológicos, como direção e velocidade do vento, temperatura e umidade relativa do ar.\n\n<https://tinyurl.com/496kkmmb> Acesso em: 01.03.23. Adaptado.\n\nEntre as substâncias monitoradas pela CETESB, temos o",
       "alternativas": {
-        "A": "$SO_{2}$ formado por átomos de 3 elementos químicos.",
-        "B": "$O_{3}$ formado por 3 átomos de 1 elemento químico.",
-        "C": "$NO_{2},$ formado por átomos de 3 elementos químicos.",
-        "D": "NO e o $NO_{2}$ que diferem por 1 elemento químico.",
-        "E": "CO, que, diferentemente do $CO_{2}$ é formado por 2 elementos químicos."
+        "A": "SO₂ formado por átomos de 3 elementos químicos.",
+        "B": "O₃ formado por 3 átomos de 1 elemento químico.",
+        "C": "NO₂, formado por átomos de 3 elementos químicos.",
+        "D": "NO e o NO₂ que diferem por 1 elemento químico.",
+        "E": "CO, que, diferentemente do CO₂ é formado por 2 elementos químicos."
       },
       "gabarito": "B",
-      "comentario": "O ozônio ($O_{3}$) é constituído por 3 átomos de um único elemento químico: o oxigênio (O). Alternativa (B) correta."
+      "comentario": "O ozônio (O₃) é constituído por 3 átomos de um único elemento químico: o oxigênio (O). Alternativa (B) correta."
     },
     {
       "id": "ETEC-2023-2S-Q14",
@@ -302,7 +302,7 @@
       "area": "Física",
       "assunto": "Densidade: massa e volume",
       "contexto": null,
-      "enunciado": "O litoral de São Paulo possui cerca de 880 km de extensão de linha de costa e abrange 16 municípios. Ele é banhado pelo Oceano Atlântico, cuja água apresenta densidade média de $1,03~g/cm^{3}$\n\n<https://tinyurl.com/bdhu88jp> Acesso em: 28.02.23. Adaptado.\n\nConsidere que densidade (d) é a razão entre a massa (m) e o volume (V) de uma amostra:\n\n$d=\\frac{m}{V}$\n\nQuando coletarmos 1 kg de água do Oceano Atlântico, necessitaremos de um recipiente cujo volume mínimo, em $cm^{3}$ deverá ser aproximadamente de",
+      "enunciado": "O litoral de São Paulo possui cerca de 880 km de extensão de linha de costa e abrange 16 municípios. Ele é banhado pelo Oceano Atlântico, cuja água apresenta densidade média de 1,03 g/cm³\n\n<https://tinyurl.com/bdhu88jp> Acesso em: 28.02.23. Adaptado.\n\nConsidere que densidade (d) é a razão entre a massa (m) e o volume (V) de uma amostra:\n\nd = m / V\n\nQuando coletarmos 1 kg de água do Oceano Atlântico, necessitaremos de um recipiente cujo volume mínimo, em cm³ deverá ser aproximadamente de",
       "alternativas": {
         "A": "1030,0.",
         "B": "103,0.",
@@ -319,12 +319,12 @@
       "area": "Química",
       "assunto": "Fórmulas de compostos iônicos (cloretos)",
       "contexto": null,
-      "enunciado": "O cloreto de sódio é o sal mais abundante nas águas do Oceano Atlântico, que também contém cloreto de potássio e cloreto de magnésio.\n\n<https://tinyurl.com/udtxz52v> Acesso em: 28.02.23. Adaptado.\n\nOs sais são formados por cátions (íons positivos) e ânions (íons negativos).\n\nSaiba que as representações dos íons presentes nos sais citados no texto são:\n\nCátions: $Na^{+}$, $K^{+}$ e $Mg^{2+}$\n\nÂnion: $cl^{-}$\n\nAssinale a alternativa que apresenta a fórmula correta para os sais presentes no texto.",
+      "enunciado": "O cloreto de sódio é o sal mais abundante nas águas do Oceano Atlântico, que também contém cloreto de potássio e cloreto de magnésio.\n\n<https://tinyurl.com/udtxz52v> Acesso em: 28.02.23. Adaptado.\n\nOs sais são formados por cátions (íons positivos) e ânions (íons negativos).\n\nSaiba que as representações dos íons presentes nos sais citados no texto são:\n\nCátions: Na⁺, K⁺ e Mg²⁺\n\nÂnion: Cl⁻\n\nAssinale a alternativa que apresenta a fórmula correta para os sais presentes no texto.",
       "alternativas": {
         "A": "NaCl, KCl, MgCl",
-        "B": "NaCl, KCl, $MgCl_{2}$",
+        "B": "NaCl, KCl, MgCl₂",
         "C": "NaCl, KCl, Mg2Cl",
-        "D": "ClNa, ClK, $Cl_{2}Mg$",
+        "D": "ClNa, ClK, Cl₂Mg",
         "E": "ClNa, ClK, ClMg"
       },
       "gabarito": "B",
@@ -409,13 +409,13 @@
       "assunto": "Notação científica e conversão de unidades de tempo",
       "contextoBase": "T_Q21_23",
       "contexto": null,
-      "enunciado": "A vazão (z) é a rapidez com que o volume (v) de um determinado fluido escoa ao longo do tempo (t), ou seja, $z=\\frac{v}{t}$\n\nDe acordo com o texto, podemos considerar que a vazão de água potável da Sabesp é de aproximadamente $1,2\\times10^{5}L/s.$\n\nPara determinar o volume tratado em 1 minuto, temos que:\n\n$z=\\frac{v}{t}\\rightarrow1,2\\times10^{5}Lis=\\frac{v}{60s}\\rightarrow v=(1,2\\times10^{5}Lis)*60~s\\rightarrow v=72\\times10^{5}L=7,2\\times10^{6}L.$\n\nDessa forma, ao fim de um dia, a Sabesp terá tratado um volume, em litros, de aproximadamente",
+      "enunciado": "A vazão (z) é a rapidez com que o volume (v) de um determinado fluido escoa ao longo do tempo (t), ou seja, z = v / t\n\nDe acordo com o texto, podemos considerar que a vazão de água potável da Sabesp é de aproximadamente 1,2 × 10⁵ L/s.\n\nPara determinar o volume tratado em 1 minuto, temos que:\n\nz = v / t → 1,2 × 10⁵ L/s = v / 60 s → v = (1,2 × 10⁵ L/s) × 60 s → v = 72 × 10⁵ L = 7,2 × 10⁶ L.\n\nDessa forma, ao fim de um dia, a Sabesp terá tratado um volume, em litros, de aproximadamente",
       "alternativas": {
-        "A": "$1,0\\times10^{7}.$",
-        "B": "$1,0\\times10^{8},$",
-        "C": "$1,0\\times10^{9}.$",
-        "D": "$1,0\\times10^{10}$",
-        "E": "$1,0\\times10^{11}$"
+        "A": "1,0 × 10⁷.",
+        "B": "1,0 × 10⁸.",
+        "C": "1,0 × 10⁹.",
+        "D": "1,0 × 10¹⁰.",
+        "E": "1,0 × 10¹¹."
       },
       "gabarito": "D",
       "comentario": "Um dia tem 86.400 s (24 × 60 × 60). Multiplicando: 1,2 × 10⁵ × 86.400 = 103.680 × 10⁵ ≈ 1,0368 × 10¹⁰ L, que em ordem de grandeza/aproximação nas opções é 1,0 × 10¹⁰. Alternativa (D) correta."
@@ -569,10 +569,10 @@
       "enunciado": "No início da década de 1970, eram necessárias aproximadamente 2 horas para realizar o trajeto entre a estação Valongo e a estação da Luz.\n\nNesse percurso, o trem se locomovia com uma velocidade escalar média, aproximadamente, de",
       "alternativas": {
         "A": "69,5 km/h",
-        "B": "$54,5~km/h$",
-        "C": "$39,5~km/h$",
-        "D": "$34,5~km/h$",
-        "E": "$24,5~km/h$"
+        "B": "54,5 km/h",
+        "C": "39,5 km/h",
+        "D": "34,5 km/h",
+        "E": "24,5 km/h"
       },
       "gabarito": "C",
       "comentario": "A estação Valongo fica no km 0 e a estação da Luz no km 79, logo ΔS = 79 km. Em Δt = 2 h, v_m = 79 / 2 = 39,5 km/h. Alternativa (C) correta."
@@ -824,7 +824,7 @@
       "area": "Física",
       "assunto": "Pressão atmosférica e variação de altitude",
       "contexto": null,
-      "enunciado": "Ao subir ou descer uma serra, como quando se viaja entre Santos e Paranapiacaba (distrito de Santo André, no alto da Serra do Mar), é bastante comum sentir a orelha entupir ou escutar sons abafados. Esse fenômeno, chamado autofonia, decorre da mudança de altitude. Quando a pressão atmosférica muda, é necessário que a pressão da orelha média se iguale à do meio externo. Em situações em que ocorre mudança rápida de pressão, é necessário um tempo para que as pressões se igualem e, enquanto isso não ocorre, sentimos a orelha entupir.\n\nSabendo que a pressão atmosférica é inversamente proporcional à altitude, ao partir de Paranapiacaba em direção ao Porto de Santos, podemos sentir a orelha entupir porque a altitude _(I)_ e, por isso, a pressão da orelha média irá _(II)_ em relação ao seu valor no início da viagem.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.",
+      "enunciado": "Ao subir ou descer uma serra, como quando se viaja entre Santos e Paranapiacaba (distrito de Santo André, no alto da Serra do Mar), é bastante comum sentir a orelha entupir ou escutar sons abafados. Esse fenômeno, chamado autofonia, decorre da mudança de altitude. Quando a pressão atmosférica muda, é necessário que a pressão da orelha média se iguale à do meio externo. Em situações em que ocorre mudança rápida de pressão, é necessário um tempo para que as pressões se igualem e, enquanto isso não ocorre, sentimos a orelha entupir.\n\nSabendo que a pressão atmosférica é inversamente proporcional à altitude, ao partir de Paranapiacaba em direção ao Porto de Santos, podemos sentir a orelha entupir porque a altitude (I) e, por isso, a pressão da orelha média irá (II) em relação ao seu valor no início da viagem.\n\nAssinale a alternativa que completa correta e respectivamente as lacunas do texto.",
       "alternativas": {
         "A": "diminui, aumentar",
         "B": "diminui, diminuir",
@@ -864,7 +864,7 @@
         "B": "resfriar, expandir, diminuindo",
         "C": "aquecer, expandir, aumentando",
         "D": "resfriar, contrair, aumentando",
-        "E": "aquecer, contrair, diminuindos"
+        "E": "aquecer, contrair, diminuindo"
       },
       "gabarito": "A",
       "comentario": "Ao aquecer o ar interno, ele se expande, reduzindo a densidade média do conjunto em relação ao ar externo mais frio, gerando empuxo suficiente para subir. Alternativa (A) correta."
