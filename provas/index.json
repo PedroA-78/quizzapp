@@ -1,14 +1,14 @@
 {
   "provas": [
     {
-      "id": "1SEM_2026",
-      "titulo": "1º Semestre 2026",
-      "arquivo": "questoes-1sem-2026.json"
-    },
-    {
       "id": "2SEM_2026",
       "titulo": "2º Semestre 2026",
       "arquivo": "questoes-2sem-2026.json"
+    },
+    {
+      "id": "1SEM_2026",
+      "titulo": "1º Semestre 2026",
+      "arquivo": "questoes-1sem-2026.json"
     },
     {
       "id": "1SEM_2025",
@@ -16,19 +16,14 @@
       "arquivo": "questoes-1sem-2025.json"
     },
     {
-      "id": "1SEM_2024",
-      "titulo": "1º Semestre 2024",
-      "arquivo": "questoes-1sem-2024.json"
-    },
-    {
       "id": "2SEM_2024",
       "titulo": "2º Semestre 2024",
       "arquivo": "questoes-2sem-2024.json"
     },
     {
-      "id": "1SEM_2023",
-      "titulo": "1º Semestre 2023",
-      "arquivo": "questoes-1sem-2023.json"
+      "id": "1SEM_2024",
+      "titulo": "1º Semestre 2024",
+      "arquivo": "questoes-1sem-2024.json"
     },
     {
       "id": "2SEM_2023",
@@ -36,9 +31,19 @@
       "arquivo": "questoes-2sem-2023.json"
     },
     {
+      "id": "1SEM_2023",
+      "titulo": "1º Semestre 2023",
+      "arquivo": "questoes-1sem-2023.json"
+    },
+    {
       "id": "1SEM_2020",
       "titulo": "1º Semestre 2020",
       "arquivo": "questoes-1sem-2020.json"
     }
+    {
+      "id": "2SEM_2019",
+      "titulo": "2º Semestre 2019",
+      "arquivo": "questoes-2sem-2019.json"
+    },
   ]
 }
