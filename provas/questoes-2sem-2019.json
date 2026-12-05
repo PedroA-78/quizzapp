@@ -1,0 +1,884 @@
+{
+  "versao": 1,
+  "id": "2SEM_2019",
+  "titulo": "2º Semestre 2019",
+  "exame": "16/06/2019",
+  "prova": "Vestibulinho Etec - 2º Semestre 2019 (Exame 16/06/2019)",
+  "totalQuestoes": 50,
+  "textosBase": {
+    "T_Q01_02": "Leia e analise a peça publicitária para responder às questões 01 e 02.\n\nTexto da peça publicitária: \"Você está no Meio desse Ambiente. E não no fim.\" / \"Campanha do Meio Ambiente\" / \"PREFEITURA DE XAXIM - Fone: 3353.8200 - Rua Rui Barbosa, 347 - Centro - www.xaxim.sc.gov.br\" / \"COMDEMA - Conselho Municipal em Defesa do Meio Ambiente\".\n\n<https://tinyurl.com/y5sxnz6h> Acesso em: 07.02.2019. Original colorido.",
+    "T_Q06_08": "Leia os textos para responder às questões de 06 a 08.\n\nA Química Verde (ou Sustentável) pode ser caracterizada como a gestão de impactos ambientais, sociais e econômicos causados pela atividade química no meio ambiente, na qual todas as partes envolvidas se beneficiam e os recursos naturais suprem as necessidades atuais e futuras da humanidade.\n\nGarantir a qualidade de vida em todo o planeta também é uma das principais filosofias da Química Verde, que acredita que devem ser criados padrões para reduzir ou eliminar o uso e a geração de substâncias nocivas a toda biodiversidade.\n\nConheça os dez princípios básicos da Química Verde (ou Sustentável):\n1. Minimizar a produção de resíduos.\n2. Estimular a produção de materiais menos perigosos.\n3. Reservar verbas para projetos de produtos seguros.\n4. Utilizar solventes e auxiliares mais seguros.\n5. Buscar eficiência energética.\n6. Maximizar o uso de fontes renováveis.\n7. Erradicar ou minimizar a formação de derivados.\n8. Utilizar materiais que se degradem com facilidade.\n9. Analisar em tempo real a prevenção da poluição.\n10. Utilizar a química segura que auxilie na prevenção de acidentes químicos.\n\n<tinyurl.com/y627vear> Acesso em: 06.02.2019. Adaptado.\n\nUma rede mundial de lanchonetes descarta em média 60 milhões de canudos plásticos por dia no planeta.\n\nCom base nessa informação, não é surpresa que o canudo plástico esteja na lista dos 10 itens que mais poluem os oceanos.\n\nInfelizmente o uso de canudos plásticos se tornou um hábito mundial.\n\nPor esse motivo, lembre-se de que, do ponto de vista da Terra, não existe o conceito de \"jogar o lixo fora\", pois o \"fora\" não existe! Tudo é parte do planeta e nós somos parte dele!\n\nPara minimizar esse problema, uma empresa passou a confeccionar canudinhos de bambu, com o seguinte slogan:\n\"CANUDOS REUTILIZÁVEIS DE BAMBU - MENOS LIXO NO SEU DIA A DIA\"\n\n<https://tinyurl.com/y3tqneyy> Acesso em: 07.02.2019. Adaptado.",
+    "T_Q12_13": "Leia o texto para responder às questões 12 e 13.\n\nA mineração, apesar de ser considerada uma atividade econômica bastante importante, traz alguns problemas. A maior parte deles é no campo ambiental, como o rompimento das barragens de rejeitos da produção de minério de ferro de Mariana e de Brumadinho, em Minas Gerais.\n\nOs danos causados pelo rompimento das barragens transcenderam a ordem material com a perda de vidas, de padrões de organização social, de identidade coletiva, de vínculos de vizinhança e comunitários, além da perda de práticas culturais diversas, que configuram os modos de vida e que foram extintas.\n\nAlém disso, há problemas sociais causados pelo desemprego devido ao esgotamento das jazidas minerais e ao abandono destas pelas empresas mineradoras, gerando problemas de conservação do espaço geográfico.",
+    "T_Q15_18": "Leia o texto Povos da Megadiversidade para responder às questões de 15 a 18.\n\nOs conhecimentos e práticas dos povos indígenas têm sido reconhecidos em foros internacionais, como ficou patente no Painel Intergovernamental sobre Mudanças Climáticas (IPCC, na sigla em inglês), criado em 1988, e na Plataforma Intergovernamental sobre Biodiversidade e Serviços Ecossistêmicos (IPBES, na sigla em inglês), de 2012.\n\nA arqueologia brasileira tem posto em evidência que o enriquecimento da cobertura e dos solos da floresta - as fertilíssimas \"terras pretas\" - é fruto das práticas de populações indígenas desde a era pré-colombiana até hoje. E sabe-se agora que, na Amazônia, foram domesticadas dezenas de plantas, entre as quais a batata-doce, a mandioca, o cará, a abóbora, o amendoim e o cacau.\n\nOs povos indígenas e as comunidades tradicionais são também provedores da diversidade das plantas agrícolas, a chamada agrobiodiversidade, fundamental para a segurança alimentar.\n\nFoi a falta de diversidade das variedades cultivadas de batata que levou à Grande Fome da Irlanda, entre 1845 e 1849. Domesticada nos Andes, onde existem até hoje mais de quatro mil variedades com diferentes propriedades e resistência a doenças, a batata se tornou, no século XVIII, a base da alimentação de boa parte da Europa, onde só poucas variedades, entretanto, foram selecionadas. Quando um fungo destruiu por vários anos seguidos as batatas plantadas na Irlanda, a fome causou a morte de um milhão de pessoas e a emigração de outras tantas.\n\nAs plantas e seus inimigos, como os fungos, encontram-se em uma perpétua corrida armamentista. A cada novo ataque, as plantas desenvolvem novas defesas, num processo de coevolução, que também ocorre devido a mudanças de outra natureza, como as climáticas.\n\nPovos indígenas e comunidades tradicionais mantêm por conta própria, por gosto e tradição, as variedades em cultivo e observam as novidades. É por isso que no Alto Rio Negro há mais de 100 variedades de mandioca; na região dos caiapós, 56 variedades de batata-doce; dos canelas, 52 de favas; dos kawaiwetes, 27 de amendoim; dos wajãpis, 17 de algodão; dos baniuas, 78 de pimenta - sem falar na diversidade de espécies em cada roçado e quintal.\n\nPara os caiapós, bonito é um roçado com muita diversidade, pois os povos indígenas são mais do que selecionadores de variedades de uma mesma espécie. Eles são, de fato, colecionadores.\n\n<https://tinyurl.com/ybyw32gw> Acesso em: 08.02.2019. Adaptado.",
+    "T_Q20_22": "Leia o texto para responder às questões de números 20 a 22.\n\nNão se sabe quantas espécies vegetais e animais existem no mundo, mas as estimativas são de que os cientistas identificaram apenas uma pequena fração (entre 1% e 10%) das espécies com as quais dividimos nosso planeta. Contudo, a diversidade biológica global vem sendo afetada pelas atividades humanas ao longo do tempo e, hoje, a perda de biodiversidade é um problema.\n\nEm 1988, o ecologista inglês Normam Myers identificou as áreas mais ameaçadas no mundo, as quais chamou de hotspots. Em 1999, embora representassem apenas 1,4% da área do planeta, os 25 hotspots identificados abrigavam 44% de todas as espécies de plantas e 35% das espécies de vertebrados terrestres. Para ser um hotspot, a área deve ter pelo menos 1500 espécies de plantas endêmicas (que só existem naquela região) e ter 30%, ou menos, de sua vegetação original preservada.\n\n<https://tinyurl.com/yaofqe8z> Acesso em: 10.02.2019. Adaptado.",
+    "T_Q23_24": "Analise o cartum para responder às questões 23 e 24.\n\nCartum \"Bizarro\" de Dan Piraro (12-30-07). A ilustração mostra a clássica sequência evolutiva da vida saindo da água para a terra firme: na água à direita há peixes; na margem, um anfíbio/peixe com pernas que evolui em terra para um pequeno mamífero quadrúpede, depois um primata, um hominídeo curvado e um ser humano ereto caminhando para a direita; porém, na extremidade direita, um homem moderno despeja uma lata de lixo cheia de detritos e garrafas diretamente na mesma água de onde a vida surgiu.\n\nDan Piraro. Disponível em: <https://tinyurl.com/y4uuwpx8> Acesso em: 07.02.2019. Original colorido."
+  },
+  "questoes": [
+    {
+      "id": "ETEC-2019-2S-Q01",
+      "numero": 1,
+      "area": "Língua Portuguesa",
+      "assunto": "Morfossintaxe: substantivo e locução adverbial de lugar",
+      "contextoBase": "T_Q01_02",
+      "contexto": "Cartaz da Campanha do Meio Ambiente da Prefeitura de Xaxim mostrando um braço humano com folhas envoltas no pulso segurando um pequeno galho com broto de folhas.",
+      "enunciado": "Observe os períodos:\n\nI. Você está no meio desse ambiente.\nII. Campanha do meio ambiente.\n\nSobre o vocábulo \"meio\", destacado nos períodos, pode-se afirmar corretamente que:",
+      "alternativas": {
+        "A": "em I, exerce a função de predicativo do sujeito \"você\".",
+        "B": "em I, é substantivo que forma uma locução adverbial indicando lugar.",
+        "C": "em II, está apresentando a circunstância de lugar onde a campanha ocorre.",
+        "D": "em II, é um advérbio de intensidade e pode ser substituído por \"um pouco\".",
+        "E": "em I e II, são substantivos que formam locuções adjetivas qualificando \"você\" e \"campanha\"."
+      },
+      "gabarito": "B",
+      "comentario": "Em I (\"no meio desse ambiente\"), \"meio\" é substantivo precedido de preposição/artigo (em + o), integrando uma locução adverbial de lugar. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q02",
+      "numero": 2,
+      "area": "Língua Portuguesa",
+      "assunto": "Figuras de sintaxe: zeugma",
+      "contextoBase": "T_Q01_02",
+      "contexto": null,
+      "enunciado": "No slogan da peça publicitária, \"Você está no meio desse ambiente. E não no fim.\", o segundo período é construído utilizando a zeugma. Trata-se de figura de sintaxe baseada na omissão de um termo já empregado anteriormente no texto, no caso, o verbo estar: \"E não [está] no fim\".\n\nAssinale a alternativa em que a citação apresentada também se constrói por meio da zeugma.",
+      "alternativas": {
+        "A": "\"Seu rosto imóvel logrou / uma expressão que ninguém / chegou perto de imitar: / cômica e séria...\" (Felipe Fortuna)",
+        "B": "\"Como era dia de bacalhau, vovó mandou abrir três garrafas de vinho do Porto para o jantar.\" (Helena Morley)",
+        "C": "\"Perante a morte empalidece e treme, / treme perante a Morte, empalidece.\" (Cruz e Sousa)",
+        "D": "\"Vês?! Ninguém assistiu ao formidável / Enterro de tua última quimera.\" (Augusto dos Anjos)",
+        "E": "\"Viu uma lua no céu / Viu outra lua no mar.\" (Alphonsus Guimarães)"
+      },
+      "gabarito": "A",
+      "comentario": "Em \"uma expressão que ninguém chegou perto de imitar: cômica e [uma expressão] séria...\", omite-se o substantivo \"expressão\" já mencionado anteriormente, caracterizando a zeugma. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q03",
+      "numero": 3,
+      "area": "Química",
+      "assunto": "Leis ponderais e cálculo estequiométrico na fotossíntese",
+      "contexto": null,
+      "enunciado": "O ano de 2010 foi o Ano Internacional da Biodiversidade: um alerta ao mundo sobre os riscos da perda irreparável da biodiversidade do planeta; um clamor mundial para a destruição deste imenso patrimônio quimiobiológico. A vida na Terra é uma sequência de reações químicas diversas, com ênfase para as oxidações.\n\n<https://tinyurl.com/y6qvrjjy> Acesso em: 05.02.2019. Adaptado.\n\nA incorporação do gás carbônico (CO₂), na fotossíntese representada, é um exemplo, onde as substâncias interagem numa proporção constante.\n\n6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂\n44 g     18 g      30 g      32 g\n\nDe acordo com essa proporção e admitindo rendimento de 100%, se uma planta absorver 66 g de CO₂, a quantidade de glicose (C₆H₁₂O₆) produzida, em gramas, será",
+      "alternativas": {
+        "A": "50.",
+        "B": "48.",
+        "C": "40.",
+        "D": "43.",
+        "E": "45."
+      },
+      "gabarito": "E",
+      "comentario": "Pela proporção dada: 44 g de CO₂ produzem 30 g de C₆H₁₂O₆. Absorvendo 66 g de CO₂ (1,5 vezes 44 g), produzem-se 1,5 × 30 = 45 g de glicose. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q04",
+      "numero": 4,
+      "area": "História e Ciências Humanas",
+      "assunto": "África Central (região banto) e tráfico transatlântico",
+      "contexto": null,
+      "enunciado": "Segunda maior floresta tropical do mundo, a floresta do Congo se estende pelo território de sete países africanos: República Democrática do Congo, República do Congo, Gabão, Camarões, República Centro-Africana, Guiné Equatorial e Angola. O ambiente propicia a biodiversidade, sendo hábitat de milhares de espécies de animais e plantas. Essa região também concentra uma grande diversidade cultural, formada pelos vários povos de línguas banto que ali vivem há séculos.\n\nSobre a região, é correto afirmar que ela",
+      "alternativas": {
+        "A": "foi colonizada por britânicos, espanhóis e portugueses no século XIII.",
+        "B": "conquistou a sua independência política na segunda metade do século XVI.",
+        "C": "era o principal destino das correntes migratórias islâmicas do final do século II.",
+        "D": "foi um grande entreposto comercial de ouro e diamantes dos povos do alto rio Nilo.",
+        "E": "era a origem da maior parte dos africanos escravizados aportados na América do Sul."
+      },
+      "gabarito": "E",
+      "comentario": "A África Centro-Ocidental (região do Congo e Angola, de povos bantos) foi a principal região de embarque de africanos escravizados trazidos para a América do Sul, especialmente para o Brasil. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q05",
+      "numero": 5,
+      "area": "Física",
+      "assunto": "Ondulatória: relação entre velocidade, frequência e comprimento de onda",
+      "contexto": null,
+      "enunciado": "Os morcegos não enxergam muito bem, entretanto, são mamíferos capazes de ouvir sons cujas frequências vão de 1 000 Hz a 120 000 Hz.\n\nLembre-se de que v = λ · f,\nem que:\nv é a velocidade de propagação do som no ar, de valor 340 m/s\nλ é o comprimento de onda, em m;\nf é a frequência da onda, em Hz.\n\nO maior comprimento de onda das ondas sonoras audíveis por morcegos é de",
+      "alternativas": {
+        "A": "0,12 m.",
+        "B": "0,34 m.",
+        "C": "1,2 m.",
+        "D": "120 m.",
+        "E": "350 m."
+      },
+      "gabarito": "B",
+      "comentario": "Como v = λ · f e a velocidade é constante, o maior comprimento de onda corresponde à menor frequência (f = 1 000 Hz): λ = 340 / 1 000 = 0,34 m. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q06",
+      "numero": 6,
+      "area": "Química",
+      "assunto": "Química Verde e uso de fontes renováveis",
+      "contextoBase": "T_Q06_08",
+      "contexto": null,
+      "enunciado": "Os canudos reutilizáveis enquadram-se no princípio de número",
+      "alternativas": {
+        "A": "7, pois sua decomposição não gera compostos químicos.",
+        "B": "6, pois é confeccionado com matéria-prima renovável.",
+        "C": "4, pois o bambu é solvente seguro.",
+        "D": "2, pois o plástico não é um material perigoso.",
+        "E": "10, pois seu uso previne acidentes químicos."
+      },
+      "gabarito": "B",
+      "comentario": "O bambu é uma matéria-prima de fonte renovável, alinhando-se ao princípio 6 (\"Maximizar o uso de fontes renováveis\"). Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q07",
+      "numero": 7,
+      "area": "Química",
+      "assunto": "Química Verde: economia atômica, solventes e eficiência energética",
+      "contextoBase": "T_Q06_08",
+      "contexto": "Diagrama comparando duas rotas de síntese do óxido de propileno. Reação X: metiletileno + água + cloro → (+ Ca(OH)₂) → óxido de propileno + água + cloreto de cálcio (Ca²⁺ e 2 Cl⁻) — Utilização atômica: 25%. Reação Y: metiletileno + água oxigenada → óxido de propileno + água — Utilização atômica: 76%.",
+      "enunciado": "As reações representadas são duas rotas de síntese distintas para o mesmo fim.\n\nNa reação \"X\", apenas 25% da massa de todos os átomos que constituem os reagentes é incorporada no produto final, o óxido de propileno. Já a reação \"Y\" utiliza água oxigenada (peróxido de hidrogênio) para oxidar o metiletileno, sendo uma molécula de água o único subproduto gerado. Neste caso, a economia atômica é muito superior, já que 76% da massa atômica inicial está presente no produto final. Além disto, na reação \"X\" é produzido um sal de cloreto de cálcio, que terá depois de ser separado do óxido de propileno, requerendo gasto adicional de solvente, energia e tempo, ao passo que na reação \"Y\" é apenas necessário evaporar a água presente na mistura reacional. Por último, a reação \"Y\" utiliza peróxido de hidrogênio, um reagente menos nocivo que o cloro (cloro-hidrina) e não produz resíduos tóxicos. É pelas três razões assim apresentadas que a reação \"Y\" é mais \"verde\" que a reação \"X\", causando menor impacto ambiental e consequentemente preservando a biodiversidade.\n\n<http://tinyurl.com/y62uv26k> Acesso em: 06.02.2019. Adaptado. Original colorido.\n\nTrês dos princípios básicos da Química Verde, nos quais o processo \"verde\" descrito no texto se enquadra, são",
+      "alternativas": {
+        "A": "2, 6 e 10.",
+        "B": "4, 8 e 10.",
+        "C": "5, 8 e 9.",
+        "D": "1, 4 e 5.",
+        "E": "3, 6 e 8."
+      },
+      "gabarito": "D",
+      "comentario": "O texto destaca redução de resíduos/subprodutos (princípio 1), eliminação de gasto adicional de solvente (princípio 4) e economia de energia na separação (princípio 5). Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q08",
+      "numero": 8,
+      "area": "Química",
+      "assunto": "Ligação iônica e formulação de compostos iônicos",
+      "contextoBase": "T_Q06_08",
+      "contexto": null,
+      "enunciado": "Uma das rotas da produção do óxido de propileno leva à formação do subproduto cloreto de cálcio, um composto iônico em que seus íons, Ca²⁺ e Cl¹⁻, se encontram dissolvidos em água, como descrito na questão 07.\n\nAssinale a alternativa que apresenta, corretamente, a fórmula desse composto.",
+      "alternativas": {
+        "A": "CaCl₂",
+        "B": "Ca₂Cl₂",
+        "C": "Ca₂Cl",
+        "D": "Ca₂Cl₃",
+        "E": "CaCl"
+      },
+      "gabarito": "A",
+      "comentario": "Para neutralizar a carga +2 do cátion cálcio (Ca²⁺), são necessários dois ânions cloreto (Cl⁻), resultando na fórmula CaCl₂. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q09",
+      "numero": 9,
+      "area": "Geografia e Ciências Humanas",
+      "assunto": "Sistema Nacional de Unidades de Conservação (SNUC) e Reservas Extrativistas",
+      "contexto": null,
+      "enunciado": "O artigo 18 da Lei Federal 9.985/2000, que instituiu o Sistema Nacional de Unidades de Conservação (SNUC), define Reserva Extrativista como uma área utilizada por populações tradicionais, cuja subsistência se baseia no extrativismo e, complementarmente, na agricultura de subsistência e na criação de animais de pequeno porte. Essa lei tem como objetivos básicos proteger os meios de vida e a cultura dessas populações, e assegurar o uso sustentável dos recursos naturais da unidade.\n\nNessas reservas, as terras são",
+      "alternativas": {
+        "A": "das comunidades tradicionais e de usufruto de todos os brasileiros.",
+        "B": "de particulares e o usufruto é dado às comunidades carentes.",
+        "C": "do governo e o usufruto é dado aos grandes latifundiários.",
+        "D": "da União e de usufruto das comunidades tradicionais.",
+        "E": "privadas e de usufruto das comunidades ribeirinhas."
+      },
+      "gabarito": "D",
+      "comentario": "Conforme a Lei do SNUC (art. 18, § 1º), a Reserva Extrativista é de domínio público (da União), com uso concedido às populações extrativistas tradicionais. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q10",
+      "numero": 10,
+      "area": "História e Ciências Humanas",
+      "assunto": "Aliança dos Povos da Floresta e conservação socioambiental",
+      "contexto": null,
+      "enunciado": "No final de 1988, surgiu no Acre a Aliança dos Povos da Floresta, formada por seringueiros e povos indígenas motivados por problemas comuns. Inspirados pelo modelo de demarcação das terras indígenas, os seringueiros propuseram como solução o que viria a se tornar uma nova forma de unidade de conservação ambiental: as Reservas Extrativistas. Nelas, as populações tradicionais (ribeirinhas, caiçaras, indígenas, quilombolas etc.), que dependem da extração de produtos da natureza como, por exemplo, o látex ou a castanha, recebem áreas demarcadas para as quais desenvolvem um complexo plano de manejo que, ao mesmo tempo, garanta a biodiversidade local e a dinâmica cultural do grupo.\n\nNo estado de São Paulo, existe a Reserva Extrativista e Quilombo do Mandira, que foi premiada em 2002 na Rio+10 pela iniciativa socioambiental que conjuga o manejo de ostras e a valorização cultural e econômica da comunidade envolvida.\n\nSegundo o texto, é correto afirmar que",
+      "alternativas": {
+        "A": "as Reservas Extrativistas, apesar da atuação pioneira dos seringueiros, ficaram restritas às comunidades quilombolas.",
+        "B": "o objetivo da proposta da Aliança dos Povos da Floresta foi o de conjugar a conservação ambiental com a manutenção dos modos de vida.",
+        "C": "a Constituição Brasileira, promulgada em 1988, incorporou as solicitações da Aliança dos Povos da Floresta, como a criação de unidades de conservação.",
+        "D": "o seringueiro Chico Mendes, líder da Aliança dos Povos da Floresta, foi escolhido para ser ministro do Meio Ambiente em 1989.",
+        "E": "a Rio+10, realizada no Rio de Janeiro, premiou a iniciativa dos seringueiros e indígenas pelo manejo da castanha."
+      },
+      "gabarito": "B",
+      "comentario": "O texto explica que o plano de manejo das Reservas Extrativistas busca garantir simultaneamente a biodiversidade local e a dinâmica cultural das populações tradicionais. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q11",
+      "numero": 11,
+      "area": "Matemática",
+      "assunto": "Equação do 2º grau aplicada à área de retângulo",
+      "contexto": null,
+      "enunciado": "Suponha que um terreno retangular de área 4 225 km² será delimitado para se tornar uma nova Reserva Extrativista.\n\nSe o comprimento do terreno excede em 100 km sua largura (x), uma equação que permite determinar essa largura (x) é",
+      "alternativas": {
+        "A": "x² + 100x + 4225 = 0",
+        "B": "x² - 100x + 4225 = 0",
+        "C": "x² + 100x - 4225 = 0",
+        "D": "x² + 4225x - 100 = 0",
+        "E": "x² - 4 225x + 100 = 0"
+      },
+      "gabarito": "C",
+      "comentario": "Se a largura é x, o comprimento é x + 100. A área é x(x + 100) = 4225 → x² + 100x - 4225 = 0. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q12",
+      "numero": 12,
+      "area": "Geografia e Ciências Humanas",
+      "assunto": "Impactos da mineração, fiscalização e normas técnicas",
+      "contextoBase": "T_Q12_13",
+      "contexto": null,
+      "enunciado": "Do ponto de vista econômico, social e ambiental, para minimizar a possibilidade de catástrofes ambientais, como a mencionada no texto, é adequado",
+      "alternativas": {
+        "A": "impedir as atividades de empresas mineradoras em todo o território nacional.",
+        "B": "deslocar pessoas e a biodiversidade para outros locais até a atividade mineradora se esgotar.",
+        "C": "construir barragens de rejeito ao longo do curso dos rios, pois se romperem, destruirão um bem natural de menor importância.",
+        "D": "fiscalizar os empreendimentos de forma mais eficiente e efetiva e garantir o cumprimento de normas técnicas para reduzir os impactos socioambientais.",
+        "E": "transferir as barragens existentes para áreas desérticas onde possíveis impactos ambientais, gerados por um rompimento, não afetem a biodiversidade."
+      },
+      "gabarito": "D",
+      "comentario": "A prevenção de rompimentos de barragens e desastres socioambientais passa por fiscalização rigorosa e cumprimento estrito das normas técnicas de segurança. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q13",
+      "numero": 13,
+      "area": "Química",
+      "assunto": "Minérios brasileiros e composição química (hematita)",
+      "contextoBase": "T_Q12_13",
+      "contexto": null,
+      "enunciado": "O minério exportado pelo Brasil, em maior quantidade, é extraído, principalmente, em Minas Gerais e Pará.\n\nEsse minério vem da mineração de",
+      "alternativas": {
+        "A": "cromita, para obtenção de FeO.Cr₂O₃ e posterior produção de cromo.",
+        "B": "hematita, para a obtenção de Fe₂O₃ e posterior produção de ferro.",
+        "C": "galena, para a obtenção de PbS e posterior produção de chumbo.",
+        "D": "cassiterita, para obtenção de SnO₂ e posterior produção de estanho.",
+        "E": "calcopirita, para a obtenção de CuFeS₂ e posterior produção de cobre."
+      },
+      "gabarito": "B",
+      "comentario": "O principal minério exportado pelo Brasil (especialmente do Quadrilátero Ferrífero em MG e Carajás no PA) é o minério de ferro, extraído sobretudo da hematita (Fe₂O₃). Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q14",
+      "numero": 14,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Movimentos da Terra, solstícios e estações do ano",
+      "contexto": "Ilustração do globo terrestre inclinado com eixo N-S. O Hemisfério Norte está mais inclinado em direção aos raios solares vindos da direita, exibindo \"Dia Polar\" no Círculo Polar Ártico e a legenda \"Área de maior recebimento dos raios solares no período dos solstícios de verão. O oposto acontece no inverno.\" apontando entre o Trópico de Câncer e a Linha do Equador. No Hemisfério Sul, o Trópico de Capricórnio recebe menos insolação e o Círculo Polar Antártico apresenta \"Noite polar\".",
+      "enunciado": "Devido ao seu posicionamento no globo terrestre, a Mata Atlântica brasileira tem o bioma típico de áreas tropicais.\n\nAnalise a imagem do planeta Terra.\n\n<https://tinyurl.com/y3tm2wbu> Acesso em: 20.02.2019. Original colorido.\n\nConsiderando as estações do ano no momento representado pela imagem, na Mata Atlântica brasileira é ____I____, e no Hemisfério Norte é ____II____.\n\nAssinale a alternativa que completa corretamente as lacunas da frase.",
+      "alternativas": {
+        "A": "I: primavera | II: verão",
+        "B": "I: inverno | II: inverno",
+        "C": "I: inverno | II: verão",
+        "D": "I: verão | II: primavera",
+        "E": "I: outono | II: primavera"
+      },
+      "gabarito": "C",
+      "comentario": "A figura representa o solstício de junho (Dia Polar no Ártico e maior incidência solar no Trópico de Câncer): é verão no Hemisfério Norte (II) e inverno no Hemisfério Sul, onde está a Mata Atlântica brasileira (I). Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q15",
+      "numero": 15,
+      "area": "História e Ciências Humanas",
+      "assunto": "Conhecimentos indígenas e terras pretas arqueológicas",
+      "contextoBase": "T_Q15_18",
+      "contexto": null,
+      "enunciado": "De acordo com pesquisas arqueológicas, atribui-se às ações das populações indígenas",
+      "alternativas": {
+        "A": "a criação do Painel Intergovernamental sobre Mudanças Climáticas e também da Plataforma Intergovernamental sobre Biodiversidade e Serviços Ecossistêmicos.",
+        "B": "a extinção da flora nativa ocasionada pela cobertura do solo da floresta por dejetos humanos inadequados.",
+        "C": "a manutenção, com apoio governamental, das variedades já existentes e o cultivo de novas espécies.",
+        "D": "o enriquecimento do solo resultante de práticas tradicionais, formando as férteis \"terras pretas\".",
+        "E": "o povoamento da floresta, ocasionando a extinção da fauna e da flora nativas da Colômbia."
+      },
+      "gabarito": "D",
+      "comentario": "O segundo parágrafo afirma que a arqueologia brasileira evidencia que as fertilíssimas \"terras pretas\" resultam das práticas das populações indígenas desde a era pré-colombiana. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q16",
+      "numero": 16,
+      "area": "Língua Portuguesa",
+      "assunto": "Estrutura argumentativa e função de exemplo histórico no texto",
+      "contextoBase": "T_Q15_18",
+      "contexto": null,
+      "enunciado": "O quarto parágrafo relata a Grande Fome ocorrida na Irlanda entre 1845 e 1849.\n\nEsse relato, dentro da estrutura textual, tem por objetivo",
+      "alternativas": {
+        "A": "esclarecer que as múltiplas espécies domesticadas pelos europeus tornaram-se a base da alimentação para o continente.",
+        "B": "contrapor as práticas de cultivo irlandesas às práticas de cultivo indígenas, menos eficientes que as europeias.",
+        "C": "reforçar a importância do cultivo de fungos, realizado pelas tribos indígenas, para acelerar a seleção natural.",
+        "D": "apresentar um argumento controverso sobre a necessidade de conservação da fauna nativa.",
+        "E": "comprovar a importância da agrobiodiversidade para a segurança alimentar."
+      },
+      "gabarito": "E",
+      "comentario": "Logo após afirmar que a agrobiodiversidade é fundamental para a segurança alimentar, o autor apresenta o caso da Irlanda como evidência histórica dos riscos da baixa diversidade genética. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q17",
+      "numero": 17,
+      "area": "Biologia e Saúde",
+      "assunto": "Evolução biológica: coevolução e adaptação",
+      "contextoBase": "T_Q15_18",
+      "contexto": null,
+      "enunciado": "De acordo com o texto, pode-se definir o processo de \"coevolução\" como o desenvolvimento de espécies por meio de",
+      "alternativas": {
+        "A": "exploração inadequada dos solos férteis.",
+        "B": "resignação às ameaças dentro das espécies.",
+        "C": "submissão aos inimigos existentes na natureza.",
+        "D": "competição para superar as ameaças externas.",
+        "E": "extinção da flora por força das alterações climáticas."
+      },
+      "gabarito": "D",
+      "comentario": "O texto descreve a coevolução como uma \"corrida armamentista\" em que as plantas desenvolvem novas defesas diante de ataques de inimigos (como fungos) e mudanças ambientais. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q18",
+      "numero": 18,
+      "area": "Língua Portuguesa",
+      "assunto": "Reescrita de frase, voz passiva e manutenção de sentido",
+      "contextoBase": "T_Q15_18",
+      "contexto": null,
+      "enunciado": "Observe a frase:\n\nPovos indígenas e comunidades tradicionais mantêm por conta própria, por gosto e tradição, as variedades em cultivo e observam as novidades.\n\nAssinale a alternativa em que a frase apresentada foi reescrita preservando o sentido original.",
+      "alternativas": {
+        "A": "As novidades objetivas, por conta própria e a gosto dos povos indígenas e das comunidades tradicionais, superam o cultivo das variedades apreciadas.",
+        "B": "As variedades em cultivo mantêm povos indígenas isolados das comunidades tradicionais, pois observam as novidades e mantêm os gostos e as tradições próprios.",
+        "C": "Por conta própria, uma vez que queriam e era tradicional, as variedades em cultivo eram observadas como novidades pelos povos indígenas e pelas comunidades tradicionais.",
+        "D": "Como mantiveram as variedades em cultivo e observaram aleatoriamente as novidades, povos indígenas e comunidades tradicionais preservaram gostos e tradições por conta própria.",
+        "E": "Devido ao gosto e à tradição, não só as variedades em cultivo são preservadas pelos povos indígenas e pelas comunidades tradicionais por conta própria, como também novidades são observadas."
+      },
+      "gabarito": "E",
+      "comentario": "A alternativa (E) transpõe corretamente as orações para a voz passiva e mantém as relações de causa (\"devido ao gosto e à tradição\") e adição (\"não só... como também\"). Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q19",
+      "numero": 19,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Conservação dos solos e técnicas agrícolas sustentáveis",
+      "contexto": null,
+      "enunciado": "Segundo o geógrafo Paulo Roberto Moraes, entende-se por degradação dos solos a redução da qualidade desse recurso natural devido às ações naturais e/ou humanas.\n\nExistem medidas que podem prevenir ou reverter a degradação dos solos, entre elas, podemos citar corretamente:",
+      "alternativas": {
+        "A": "cultivar sempre o mesmo tipo de espécie vegetal para acostumar o solo com as demandas de nutrientes exigidas.",
+        "B": "alargar o tamanho das voçorocas para aumentar a área de plantio, ampliando assim a produção agrícola.",
+        "C": "intensificar o processo de lixiviação, que permite o acúmulo de nutrientes no solo, deixando-o mais fértil.",
+        "D": "plantar em curvas de nível, técnica que consiste em cultivar seguindo cotas altimétricas do relevo.",
+        "E": "incentivar a salinização dos solos, uma vez que o sal facilita o manuseio da terra."
+      },
+      "gabarito": "D",
+      "comentario": "O plantio em curvas de nível reduz a velocidade do escoamento superficial da água das chuvas, prevenindo a erosão e a degradação do solo. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q20",
+      "numero": 20,
+      "area": "Matemática",
+      "assunto": "Localização de números reais na reta numérica",
+      "contextoBase": "T_Q20_22",
+      "contexto": "Reta numérica horizontal com marcações inteiras de 0 a 20 (subdivisões de 1 unidade). O ponto P está entre 1 e 10 (mais próximo de 5, dentro do intervalo de 1 a 10); o ponto Q está exatamente sobre 10; o ponto T está em 12; o ponto X está em 15; o ponto Y está em 19.",
+      "enunciado": "Observe a reta real:\n\nDe acordo com o texto, a porcentagem que se refere ao número de espécies identificadas pelos cientistas, até agora, é melhor representada, na reta real, pelo ponto",
+      "alternativas": {
+        "A": "P",
+        "B": "Q",
+        "C": "T",
+        "D": "X",
+        "E": "Y"
+      },
+      "gabarito": "A",
+      "comentario": "O texto informa que os cientistas identificaram entre 1% e 10% das espécies. Na reta real, o único ponto localizado estritamente entre 1 e 10 é o ponto P. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q21",
+      "numero": 21,
+      "area": "Biologia e Saúde",
+      "assunto": "Biomas brasileiros e hotspots de biodiversidade",
+      "contextoBase": "T_Q20_22",
+      "contexto": "Tabela \"Biomas Extra-amazônicos\" (Fonte: Projeto de Monitoramento do Desmatamento dos Biomas Brasileiros por Satélite, 2009): Cerrado — Área Original: 2 039 386 km², Área Desmatada até 2009: 48,22%; Mata Atlântica — Área Original: 1 103 961 km², Área Desmatada até 2009: 75,88%; Caatinga — Área Original: 826 411 km², Área Desmatada até 2009: 45,92%; Pampa — Área Original: 177 767 km², Área Desmatada até 2009: 54,17%; Pantanal — Área Original: 151 313 km², Área Desmatada até 2009: 15,43%.",
+      "enunciado": "Considere o quadro que apresenta dados do Projeto de Monitoramento do Desmatamento dos Biomas Brasileiros por Satélite, em seu relatório de 2009.\n\nFonte dos dados: <https://tinyurl.com/y6xl583m> Acesso em: 05.02.2019. Adaptado.\n\nA partir da definição de hotspot apresentada no texto e dos dados do quadro, e considerando apenas a porcentagem de área desmatada até 2009, o Bioma Extra-amazônico que pode ser classificado como hotspot é",
+      "alternativas": {
+        "A": "o Cerrado.",
+        "B": "a Mata Atlântica.",
+        "C": "a Caatinga.",
+        "D": "o Pampa.",
+        "E": "o Pantanal."
+      },
+      "gabarito": "B",
+      "comentario": "Para ser hotspot, a área deve ter 30% ou menos de vegetação original preservada (ou seja, 70% ou mais desmatada). Apenas a Mata Atlântica (75,88% desmatada, restando 24,12%) atende ao critério. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q22",
+      "numero": 22,
+      "area": "Matemática",
+      "assunto": "Porcentagem, média aritmética e notação exponencial",
+      "contextoBase": "T_Q20_22",
+      "contexto": null,
+      "enunciado": "Admita que a área da superfície do planeta Terra seja de 500 milhões de km².\n\nLogo, pode-se estimar que o tamanho médio de cada hotspot identificado em 1999 seria, em km²,",
+      "alternativas": {
+        "A": "28 × 10⁶",
+        "B": "28 × 10⁴",
+        "C": "28 × 10³",
+        "D": "28 × 10¹",
+        "E": "28 × 10⁰"
+      },
+      "gabarito": "B",
+      "comentario": "Os 25 hotspots ocupavam 1,4% de 500 × 10⁶ km² = 0,014 × 500 × 10⁶ = 7 × 10⁶ km². Dividindo por 25 hotspots: (7 × 10⁶) / 25 = 0,28 × 10⁶ = 28 × 10⁴ km². Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q23",
+      "numero": 23,
+      "area": "Língua Portuguesa",
+      "assunto": "Leitura de cartum e crítica socioambiental",
+      "contextoBase": "T_Q23_24",
+      "contexto": null,
+      "enunciado": "Após a leitura do cartum, pode-se concluir corretamente que ele",
+      "alternativas": {
+        "A": "representa os hábitos primitivos compartilhados entre os seres humanos e outras espécies.",
+        "B": "corrige o modelo darwiniano, evidenciando o desenvolvimento das espécies por meio da convivência pacífica e ordenada.",
+        "C": "distorce o modelo evolucionista, retratando a influência negativa do consumo desenfreado na manutenção da biodiversidade.",
+        "D": "critica o modelo evolucionista, segundo o qual os seres vivos surgem a partir do material orgânico descartado de outros seres vivos.",
+        "E": "utiliza a teoria da evolução para evidenciar hábitos ambientais destrutivos do ser humano, como poluir o ambiente do qual se originou."
+      },
+      "gabarito": "E",
+      "comentario": "O cartum apropria-se visualmente da iconografia da evolução biológica (da vida aquática ao Homo sapiens) para criticar o comportamento humano de despejar lixo nas águas de onde a própria vida evoluiu. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q24",
+      "numero": 24,
+      "area": "Língua Portuguesa",
+      "assunto": "Gêneros textuais: características, finalidade e linguagem do cartum",
+      "contextoBase": "T_Q23_24",
+      "contexto": null,
+      "enunciado": "Gênero textual define-se como composições socialmente estáveis que têm o objetivo de passar determinadas informações. Cada gênero textual tem peculiaridades que variam de acordo com seus objetivos (informar, criticar, convencer, relatar...), com seu público alvo (adultos, crianças, escritores, professores...), com seu canal de veiculação (mídia impressa, revistas on-line...) e assim por diante. Para atingir seus objetivos, os gêneros textuais podem utilizar tanto a linguagem verbal quanto a não verbal.\n\nSobre o cartum apresentado, assinale a alternativa que identifique, corretamente, as características desse gênero, seu objetivo e a linguagem predominantes.",
+      "alternativas": {
+        "A": "CARACTERÍSTICAS: Desenho humorístico ou caricatural, espécie de anedota gráfica que satiriza comportamentos humanos. | OBJETIVO: Criticar | LINGUAGEM: Não verbal",
+        "B": "CARACTERÍSTICAS: Desenho humorístico, com ou sem legenda ou balão, que tem por tema algum acontecimento atual, que comporta crítica e focaliza, por meio de caricatura, uma ou mais personagens envolvidas. | OBJETIVO: Informar | LINGUAGEM: Verbal",
+        "C": "CARACTERÍSTICAS: Segmento de história em quadrinhos, apresentado em jornais ou revistas numa só faixa horizontal. | OBJETIVO: Ironizar | LINGUAGEM: Verbal e não verbal",
+        "D": "CARACTERÍSTICAS: Desenhos em sequência, inicialmente sobre cartão e depois em papel ou afim, em preto ou em cores, para fins caricaturais ou humorísticos de amplo espectro de percepção e aceitação. | OBJETIVO: Entreter | LINGUAGEM: Verbal",
+        "E": "CARACTERÍSTICAS: Narração de particularidade curiosa ou jocosa que acontece à margem dos eventos mais importantes, e por isso pouco divulgada, de uma determinada personagem ou passagem histórica. | OBJETIVO: Comover | LINGUAGEM: Não verbal"
+      },
+      "gabarito": "A",
+      "comentario": "O cartum caracteriza-se por satirizar comportamentos humanos de modo atemporal (diferente da charge, ligada a fatos factuais/atuais), tendo objetivo crítico e linguagem predominantemente não verbal. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q25",
+      "numero": 25,
+      "area": "Física",
+      "assunto": "Cinemática: velocidade escalar média e conversão de unidades",
+      "contexto": "Ilustração de um peixe agulhão-bandeira (peixe alongado com bico pontiagudo e grande nadadeira dorsal em forma de vela).",
+      "enunciado": "O agulhão bandeira é um recordista em velocidade, podendo chegar a surpreendentes 110 km/h devido a sua forma hidrodinâmica e força física.\n\n<https://tinyurl.com/y5qpnz3t> Acesso em: 17.02.2019. Original colorido.\n\nLembre-se de que velocidade escalar média é a razão entre distância percorrida e tempo necessário para se percorrer tal distância.\n\nConsiderando essa velocidade escalar média constante durante 3 minutos, a distância que esse peixe é capaz de se deslocar é, em metros, de",
+      "alternativas": {
+        "A": "180.",
+        "B": "330.",
+        "C": "1800.",
+        "D": "2000.",
+        "E": "5 500."
+      },
+      "gabarito": "E",
+      "comentario": "Em 1 hora (60 minutos), o peixe percorre 110 km = 110 000 m. Como 3 minutos correspondem a 3/60 = 1/20 de hora, a distância percorrida é 110 000 / 20 = 5 500 m. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q26",
+      "numero": 26,
+      "area": "Biologia e Saúde",
+      "assunto": "Introdução de espécies exóticas e desequilíbrio ecológico",
+      "contexto": null,
+      "enunciado": "O lago Vitória é o maior lago de água doce do continente africano, tendo uma enorme importância no sustento de milhões de pessoas de países como Tanzânia, Quênia e Uganda. Infelizmente, na década de 1950, na tentativa de aumentar os rendimentos da pesca, foi introduzida uma espécie exótica de peixe predador: as percas-do-nilo (Lates niloticus), que se alimentam exclusivamente de outros peixes.\n\nCom alimentos em abundância e sem predadores, a espécie se espalhou e dizimou quase todas as outras espécies do lago. O objetivo de aumentar a pesca foi atingido, porém, apenas por um tempo. Com a extinção de quase todas as espécies dos peixes antes existentes, as percas-do-nilo ficaram sem alimento e começaram a morrer, diminuindo, portanto, a renda proveniente da pesca.\n\nO período de abundância da pesca da perca-do-nilo, também causou impactos nos ambientes terrestres. Isso porque as percas-do-nilo possuem alto teor de gordura em sua carne e a melhor forma de conservá-la é defumando. Houve, assim, um enorme desmatamento e destruição do ecossistema ao redor do lago por causa da utilização da madeira como lenha.\n\nAtualmente, as percas-do-nilo estão sendo retiradas e já se sabe que as populações de algumas das espécies nativas aumentaram novamente. Hoje, o lago conta com cerca de 200 espécies diferentes de peixes.\n\n<http://tinyurl.com/y2ysbhd9> Acesso em: 01.02.2019. Adaptado.\n\nAnalisando o texto, é correto afirmar que a espécie exótica dos peixes percas-do-nilo",
+      "alternativas": {
+        "A": "tem contribuído para o aumento da biodiversidade do lago Vitória, pois impede a extinção de mais de 200 espécies endêmicas de peixes no local.",
+        "B": "adaptou-se perfeitamente ao novo hábitat, pois, além de se alimentar dos peixes, alimentava-se das frutas das matas ciliares do lago Vitória.",
+        "C": "tem contribuído para que os países, ao redor do lago, sejam até hoje os maiores exportadores de peixes de água doce do planeta.",
+        "D": "inserida em um ambiente onde não existia, alterou severamente o meio ambiente e o modo de vida das comunidades.",
+        "E": "foi introduzida em países não africanos, tendo em vista os resultados satisfatórios obtidos em vários lagos da África."
+      },
+      "gabarito": "D",
+      "comentario": "A introdução da perca-do-nilo dizimou espécies nativas, provocou desmatamento ao redor do lago e derrubou a renda pesqueira local. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q27",
+      "numero": 27,
+      "area": "Física",
+      "assunto": "Eletrodinâmica: fontes de tensão e polaridade (pilhas e baterias)",
+      "contexto": "Fotografia em preto e branco de um poraquê (enguia elétrica) nadando na superfície da água.",
+      "enunciado": "O Electrophorus electricus, popularmente conhecido por poraquê ou treme-treme, é um peixe carnívoro de água doce encontrado na Bacia Amazônica.\n\n<https://tinyurl.com/yy5lj9jn> Acesso em: 17.02.2019. Original colorido.\n\nEsse peixe é capaz de liberar uma forte descarga elétrica, imobilizando e até matando suas presas ou agressores. Isso é possível porque, logo após sua cabeça, estende-se uma série de células, conectadas entre si, até a cauda. Essa série de células permite que a cabeça desse peixe tenha carga positiva enquanto a extremidade de sua cauda tenha carga negativa.\n\nAssinale a alternativa que apresenta um objeto do cotidiano que tem características comparáveis às desse peixe.",
+      "alternativas": {
+        "A": "Autofalante",
+        "B": "Motor elétrico",
+        "C": "Bateria de carro",
+        "D": "Ferro de passar roupas",
+        "E": "Lâmpada incandescente"
+      },
+      "gabarito": "C",
+      "comentario": "As células eletrogênicas ligadas em série com polos positivo e negativo funcionam de modo análogo às células de uma bateria elétrica. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q28",
+      "numero": 28,
+      "area": "Geografia e Ciências Humanas",
+      "assunto": "Hidrografia do Egito, foz do rio Nilo e Mar Mediterrâneo",
+      "contexto": "Imagem de satélite do nordeste da África e Oriente Médio mostrando o Egito, o curso do rio Nilo com o marcador \"Represa de Assuã\" ao sul e seu delta desaguando ao norte no Mar Mediterrâneo (abaixo da ilha de Chipre); à direita do Egito aparece o Mar Vermelho.",
+      "enunciado": "Considere o texto e a imagem de satélite.\n\nUm desenho de 4 200 anos, inscrito num túmulo, mostra a variedade de peixes que um dia habitaram o rio Nilo. Contudo, os pescadores que atualmente vivem na região do grande delta do Nilo retratam um panorama diferente: quase metade dos peixes mostrados nos desenhos antigos não existe mais. Entre as razões para este fenômeno, estão a construção da represa de Assuã no sul do Egito na década de 1960, que afetou os ciclos do Nilo, e a erosão na região do delta que permitiu o avanço do mar rio adentro, matando peixes de água doce.\n\n<https://tinyurl.com/yanwnb8m> Acesso em: 08.02.2019. Adaptado.\n<https://tinyurl.com/yxz5aae8>. Acesso em: 10.02.2019. Original colorido.\n\nO mar que está avançando Nilo adentro é o",
+      "alternativas": {
+        "A": "Vermelho, a partir do qual, na Antiguidade, os hebreus migraram para o Sinai.",
+        "B": "Morto, que conectava o Antigo Egito às rotas comerciais da Pérsia.",
+        "C": "Mesopotâmico, que foi fundamental para a civilização Assíria.",
+        "D": "Mediterrâneo, em cujas margens se constituiu o Império Romano.",
+        "E": "Arábico, através do qual o Antigo Egito dominou os povos do Oriente Médio."
+      },
+      "gabarito": "D",
+      "comentario": "O delta do rio Nilo desemboca ao norte do Egito no Mar Mediterrâneo, mar em torno do qual se expandiu o Império Romano (Mare Nostrum). Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q29",
+      "numero": 29,
+      "area": "Biologia e Saúde",
+      "assunto": "Zoologia de invertebrados e vertebrados marinhos (poríferos)",
+      "contexto": null,
+      "enunciado": "Nos oceanos são encontradas as mais diferentes formas de vida, desde organismos microscópicos, de enorme importância para os ciclos biogeoquímicos, até gigantes cetáceos como, por exemplo, as baleias-azuis.\n\nFazendo parte da biodiversidade oceânica, estão incluídos vários mamíferos, como as focas e os leões-marinhos; os répteis, como as tartarugas e as serpentes-marinhas; além dos peixes, crustáceos, moluscos, estrelas e ouriços-do-mar, águas-vivas, corais, anêmonas-do-mar e esponjas, como também muitos outros tipos de organismos e muitas espécies de algas, clorofiladas, que interagem entre si nas teias alimentares.\n\nEssa grande quantidade de seres submarinos variam em tamanho e forma, habitam diferentes locais dos oceanos e apresentam adaptações específicas, que os diferenciam dos seres vivos encontrados no ambiente terrestre.\n\nSobre a biodiversidade marinha, é correto afirmar que",
+      "alternativas": {
+        "A": "os cetáceos e os répteis possuem diversas adaptações ao modo de vida essencialmente aquático, tais como: corpo alongado e hidrodinâmico; capacidade de depositar ovos com casca e espessa camada de gordura.",
+        "B": "as esponjas são animais aquáticos, porosos, filtradores, pois absorvem minúsculas partículas de matéria orgânica dissolvidas na água, que circulam através das cavidades internas que as esponjas possuem.",
+        "C": "os crustáceos, os moluscos, as estrelas-do-mar, os ouriços-do-mar e as águas-vivas são invertebrados de corpo mole, com dois pares de antenas e sem apêndices locomotores.",
+        "D": "os organismos citados não dependem da presença de luz para sobreviver, pois todos são incapazes de produzir seus próprios alimentos.",
+        "E": "os animais aquáticos relacionados no texto possuem brânquias para realizar as trocas gasosas, o que impede a morte por asfixia."
+      },
+      "gabarito": "B",
+      "comentario": "As esponjas (filo Porifera) são animais aquáticos sésseis com corpo dotado de poros e canais internos pelos quais filtram partículas alimentares da água. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q30",
+      "numero": 30,
+      "area": "Física",
+      "assunto": "Hidrostática: princípio de Arquimedes, empuxo e peso",
+      "contexto": "Diagrama mostrando o contorno de um peixe com uma seta apontando para cima indicando \"direção e sentido do empuxo\" e uma seta apontando para baixo indicando \"direção e sentido do peso\".",
+      "enunciado": "Os estudos de hidrostática de Arquimedes (288-212 a.C.) o levaram à conclusão de que corpos imersos em um líquido, total ou parcialmente, sofrem a ação de uma força vertical, voltada para cima, denominada empuxo. Devido às características dessa força, o empuxo opõe-se à ação do peso, que atua sobre todos os corpos.\n\nQuando um corpo se encontra totalmente submerso, a relação entre a força peso e a força de empuxo reduz-se a um confronto entre densidades: a do corpo e a do líquido no qual ele se encontra submerso.\n\nPara obter o empuxo necessário, alguns peixes ósseos possuem um órgão denominado bexiga natatória que os auxilia no controle de sua flutuação sem o auxílio de suas nadadeiras, devido a presença de gás em seu interior. Quando um peixe desse tipo apresenta problemas na bexiga natatória e não consegue manter o gás aprisionado, terá dificuldades em manter-se a uma mesma profundidade e também em aproximar-se da superfície, tendendo a ficar no fundo.\n\nPara o peixe, nessas condições, podemos concluir corretamente que o",
+      "alternativas": {
+        "A": "seu peso é nulo.",
+        "B": "empuxo é nulo.",
+        "C": "empuxo é maior que seu peso.",
+        "D": "empuxo é igual ao seu peso.",
+        "E": "empuxo é menor que seu peso."
+      },
+      "gabarito": "E",
+      "comentario": "Sem gás na bexiga natatória, o volume deslocado pelo peixe diminui e sua densidade média supera a da água; assim, a força de empuxo torna-se menor que a força peso, fazendo-o afundar. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q31",
+      "numero": 31,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Impactos antrópicos nos recursos hídricos: o caso do Mar de Aral",
+      "contexto": null,
+      "enunciado": "O desaparecimento do Mar de Aral, considerado o quarto maior lago do mundo, na Ásia Central, é uma das maiores catástrofes provocadas pelo homem no planeta.\n\nEm meados do século XX, para estimular o cultivo de algodão, políticas de irrigação agressivas implementadas pelos soviéticos transformaram 90% desse mar em um deserto em apenas 40 anos.\n\nO que antes eram 60 mil quilômetros quadrados de água, com profundidade de 40 metros em alguns locais, evaporou. Agora, restam apenas 10% do lago.\n\nOs dois maiores rios da Ásia Central, que desaguavam no Mar de Aral, foram usados como fonte de irrigação dessa cultura pelas indústrias de algodão.\n\nComo o mar encolheu, os enormes volumes de pesticidas e inseticidas jogados no rio ao longo dos anos tornaram-se gradualmente mais concentrados, e os peixes começaram a morrer.\n\nO clima também começou a mudar. A chuva parou. A grama secou, e os pequenos lagos de água doce que existiam desapareceram, bem como os rebanhos de antílopes que costumavam vagar pela área.\n\nMarjan, uma mulher de 67 anos que vive na antiga cidade portuária de Aral, no Cazaquistão, tem saudades do tempo anterior ao mar se transformar em um deserto.\n\n<https://tinyurl.com/y2wausz9> Acesso em: 10.02.2019. Adaptado.\n\nDe acordo com o texto, podemos afirmar corretamente que",
+      "alternativas": {
+        "A": "a qualidade de vida dos pescadores que exerciam suas atividades no Mar de Aral melhorou.",
+        "B": "o Mar de Aral está desaparecendo em função da ação antrópica que teve início no século passado.",
+        "C": "o volume de água do Mar de Aral aumentou com o desvio da água de diversos rios da região para esse lago.",
+        "D": "a indústria do algodão revitalizou o Mar de Aral com o despejo de pesticidas e inseticidas nas águas desse lago.",
+        "E": "a quantidade de chuva aumentou na região graças à evaporação das águas dos rios que desaguam no Mar de Aral."
+      },
+      "gabarito": "B",
+      "comentario": "O texto deixa claro que o encolhimento de 90% do Mar de Aral decorreu do desvio de seus rios tributários para irrigar plantações de algodão a partir de meados do século XX. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q32",
+      "numero": 32,
+      "area": "Biologia e Saúde",
+      "assunto": "Eutrofização aquática e decomposição aeróbica/anaeróbica",
+      "contexto": null,
+      "enunciado": "Nos ecossistemas aquáticos, o despejo de esgoto doméstico (principalmente produtos de limpeza e excrementos humanos), de dejetos industriais (principalmente das indústrias de processamento de alimentos) e de fertilizantes aumenta as concentrações de nitratos e fosfatos, bem como as de outros nutrientes, causando a eutrofização.\n\nEsse tipo de poluição provoca a proliferação de algas microscópicas, que vivem próximas à superfície da água, formando uma camada com alguns centímetros de espessura, que impede a penetração de luz na água e a realização de fotossíntese nas camadas mais profundas.\n\nAs algas, que vivem nas camadas mais profundas, morrem o que causa a proliferação das bactérias decompositoras, que passam a consumir mais gás oxigênio na realização da decomposição e, assim, começa a faltar o gás oxigênio na água, e os peixes e outros organismos aeróbios morrem.\n\nA decomposição da matéria orgânica, antes aeróbica, passa a ser anaeróbica, o que leva à produção de gases tóxicos, como o gás sulfídrico, que intoxicam a biota aquática.\n\nSobre o processo de poluição descrito, é correto afirmar que",
+      "alternativas": {
+        "A": "é causado pela proliferação exagerada de algas, as quais favorecem a penetração da luz, realizam respiração anaeróbica e liberam toxinas nos ecossistemas de água doce.",
+        "B": "ocorre quando há a diminuição das taxas de decomposição bacteriana, como consequência do escasso suprimento de nutrientes na água.",
+        "C": "as bactérias, que atuam como produtores nesses ecossistemas aquáticos, fazem intensa fotossíntese devido à presença de luz.",
+        "D": "as algas passam a realizar a decomposição anaeróbica da matéria inorgânica, devido à diminuição da quantidade de oxigênio disponível na água.",
+        "E": "a decomposição bacteriana aeróbia torna a água pobre em oxigênio, o que impede a sobrevivência de seres aeróbios aquáticos, inclusive das bactérias aeróbicas."
+      },
+      "gabarito": "E",
+      "comentario": "O consumo intenso de O₂ pelas bactérias decompositoras aeróbias esgota o oxigênio dissolvido, matando os organismos aeróbios e dando lugar à decomposição anaeróbica. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q33",
+      "numero": 33,
+      "area": "Geografia e Ciências Humanas",
+      "assunto": "Conferências ambientais internacionais (Estocolmo, Eco-92 e Rio+10)",
+      "contexto": null,
+      "enunciado": "A Conferência de Estocolmo, em 1972, foi a primeira conferência sobre meio ambiente realizada pela Organização das Nações Unidas (ONU), que chamou a atenção internacional principalmente para as questões relacionadas à degradação ambiental e à poluição.\n\nMais tarde, em 1992, na Conferência sobre Meio Ambiente e Desenvolvimento (Eco-92 ou Rio-92), que aconteceu no Rio de Janeiro, foi consolidado o conceito de desenvolvimento sustentável, que passou a ser entendido como o desenvolvimento a longo prazo, de maneira que não sejam exauridos os recursos naturais utilizados pela humanidade.\n\nA Eco-92 também deu origem à Agenda 21, um documento que estabeleceu a importância do comprometimento de todos os países com as soluções dos problemas socioambientais. A Agenda 21 trouxe reflexões sobre o planejamento participativo em nível global, nacional e local.\n\nA Agenda 21, especificamente do Brasil, tem como ações prioritárias os programas de inclusão social (distribuição de renda, acesso à saúde e educação) e desenvolvimento sustentável (sustentabilidade urbana e rural; preservação dos recursos naturais e minerais, ética e política para o planejamento).\n\nEssas ações prioritárias foram reforçadas em 2002, na Cúpula da Terra sobre Desenvolvimento Sustentável (Rio +10), em Joanesburgo, que sugeriu a maior integração entre as dimensões econômica, social e ambiental, por meio de programas e políticas centrados nas questões sociais e, em especial, nos sistemas de proteção social.\n\n<https://tinyurl.com/y4bgh6xb> Acesso em: 05.02.2019. Adaptado.\n\nDe acordo com o texto, é correto afirmar que",
+      "alternativas": {
+        "A": "foi na Cúpula da Terra sobre Desenvolvimento Sustentável que se buscaram, pela primeira vez, soluções para problemas socioambientais.",
+        "B": "a Agenda 21 se preocupou, exclusivamente, com programas de inclusão social e preservação dos recursos naturais.",
+        "C": "a Agenda 21, no Brasil, limitou-se a programas de acesso à saúde e educação.",
+        "D": "a Conferência de Estocolmo alertou o mundo em relação aos problemas ambientais.",
+        "E": "a ONU organizou a primeira conferência sobre meio ambiente, quando se instituiu a Agenda 21."
+      },
+      "gabarito": "D",
+      "comentario": "O primeiro parágrafo afirma expressamente que a Conferência de Estocolmo (1972) chamou a atenção internacional para a degradação ambiental e a poluição. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q34",
+      "numero": 34,
+      "area": "Física",
+      "assunto": "Hidrostática: pressão total em grandes profundidades oceânicas",
+      "contexto": null,
+      "enunciado": "É surpreendente como a vida pode ocorrer mesmo em locais inóspitos como, por exemplo, nas fossas das Marianas, grande depressão oceânica localizada na fronteira entre as placas tectônicas do Pacífico e das Filipinas. Nesse local, o leito oceânico atinge cerca de 11 000 metros de profundidade. A pressão é tão grande que os seres que lá habitam tiveram de desenvolver condições especiais para sua sobrevivência, o que torna impossível trazê-los vivos para a superfície.\n\nLembre-se de que a pressão exercida pelo ar atmosférico, quando se está ao nível do mar, é de uma atmosfera (1 atm).\n\nConsiderando que para cada 10 metros de profundidade sob a água, a pressão é acrescida de 1 atm, é correto afirmar que a pressão total suportada pelos seres que vivem no fundo das fossas das Marianas equivale a",
+      "alternativas": {
+        "A": "110 atm.",
+        "B": "111 atm.",
+        "C": "1100 atm.",
+        "D": "1101 atm.",
+        "E": "1110 atm."
+      },
+      "gabarito": "D",
+      "comentario": "A pressão da coluna d'água a 11 000 m é 11 000 / 10 = 1 100 atm. Somando 1 atm da pressão atmosférica ao nível do mar, a pressão total é 1 100 + 1 = 1 101 atm. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q35",
+      "numero": 35,
+      "area": "História e Ciências Humanas",
+      "assunto": "Período Joanino (1808) e instituições científicas no Rio de Janeiro",
+      "contexto": null,
+      "enunciado": "Em 1808, o Jardim Botânico do Rio de Janeiro foi criado com a finalidade de aclimatar espécies vegetais provenientes de diversos lugares do mundo. Com isso, esperava-se criar condições para produzir bens apreciados na Europa. Hoje, essa instituição científica desenvolve pesquisas sobre a flora de áreas protegidas, contribuindo para a conservação ambiental.\n\nSobre o contexto de criação dessa instituição, é correto mencionar",
+      "alternativas": {
+        "A": "o reinado de D. Pedro II, responsável por diversas iniciativas na área das ciências, sobretudo na capital do país à época.",
+        "B": "a transferência da Corte de Portugal para o Brasil, quando o Rio de Janeiro se tornou a capital do império português.",
+        "C": "a Independência do Brasil, quando o Rio de Janeiro se tornou a capital da República recém-criada.",
+        "D": "a fundação da cidade do Rio de Janeiro, planejada para ser a nova capital, em substituição a Salvador.",
+        "E": "a proclamação da República, quando D. Pedro II foi deposto e a capital brasileira foi transferida para Brasília."
+      },
+      "gabarito": "B",
+      "comentario": "Em 1808, com a vinda da Família Real portuguesa para o Brasil, D. João VI criou o Real Horto (atual Jardim Botânico do Rio de Janeiro) na nova sede da corte. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q36",
+      "numero": 36,
+      "area": "História e Ciências Humanas",
+      "assunto": "Domesticação do milho e agricultura tradicional indígena",
+      "contexto": null,
+      "enunciado": "Antigos agricultores da Amazônia desempenharam um papel fundamental para transformar o milho na planta que é hoje. Dados genéticos e arqueológicos, apresentados em pesquisa recente, indicam que, apesar de ter surgido no México, o cereal só foi adaptado totalmente ao plantio por seres humanos depois de se espalhar pelas Américas, e um dos lugares em que esse processo aconteceu foi o sudoeste amazônico, o mesmo local onde se deu a domesticação da mandioca, da goiaba e do feijão.\n\nSegundo os pesquisadores, a análise de variedades tradicionais indígenas do milho - as que são cultivadas por povos como os Guarani, para quem estas são sagradas e têm uso ritual - também é crucial para preservar a diversidade genética da planta. Variantes de genes presentes apenas nessas plantas, capazes de conferir resistência a doenças ou possuir mais nutrientes, podem trazer melhoramentos aos cereais consumidos por um público mais amplo.\n\n<https://tinyurl.com/yb476wne> Acesso em: 31.01.2019. Adaptado.\n\nDe acordo com o texto, é correto afirmar que",
+      "alternativas": {
+        "A": "o cultivo de variedades tradicionais do milho, como fazem os Guarani, garante a diversidade genética desse cereal.",
+        "B": "o milho é um cereal de origem andina, que foi domesticado pelos Guarani a partir de sua introdução no sudoeste amazônico.",
+        "C": "o milho, antes de se difundir pelas Américas, foi domesticado pelos povos incas, habitantes da região de onde esse cereal é nativo.",
+        "D": "a mandioca, a goiaba e o feijão, originários da América do Norte, já eram naturalmente próprios ao plantio e ao consumo humano.",
+        "E": "os antigos agricultores amazônicos trouxeram o milho da América Central, selecionando espécies mais adaptadas à floresta boreal."
+      },
+      "gabarito": "A",
+      "comentario": "O segundo parágrafo ressalta que o cultivo das variedades tradicionais por povos indígenas como os Guarani é crucial para preservar a diversidade genética do milho. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q37",
+      "numero": 37,
+      "area": "Matemática",
+      "assunto": "Sistema de equações do 1º grau com duas incógnitas",
+      "contexto": null,
+      "enunciado": "A Mata Atlântica é uma série de ecossistemas de florestas tropicais da América do Sul que abriga uma diversidade de espécies endêmicas. Estudos estimam que haja um total de 8732 espécies entre plantas e vertebrados endêmicos nesse bioma, e que a diferença entre a quantidade daquelas plantas e a quantidade destes vertebrados, nessa ordem, seja de 7 268 espécies.\n\nNessas condições, a quantidade de plantas endêmicas nesse bioma é",
+      "alternativas": {
+        "A": "732.",
+        "B": "1 464.",
+        "C": "5 813.",
+        "D": "8000.",
+        "E": "16 000."
+      },
+      "gabarito": "D",
+      "comentario": "Sendo P o número de plantas e V o de vertebrados: P + V = 8732 e P - V = 7268. Somando as equações: 2P = 16000 → P = 8000. Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q38",
+      "numero": 38,
+      "area": "Biologia e Saúde",
+      "assunto": "Relações ecológicas interespecíficas harmônicas: epifitismo/inquilinismo",
+      "contexto": null,
+      "enunciado": "Nas interações ecológicas, os seres vivos se entrelaçam numa teia de relações tanto entre membros da própria espécie como entre indivíduos de espécies diferentes.\n\nAssim, por exemplo, as orquídeas, bromélias e muitas samambaias, conhecidas como epífitas, vivem no interior das matas e sobre plantas maiores que lhes servem de suporte, permitindo que consigam obter maior suprimento de luz para a fotossíntese.\n\nA associação descrita no texto entre diferentes plantas é um tipo de relação ecológica denominada",
+      "alternativas": {
+        "A": "simbiose.",
+        "B": "predação.",
+        "C": "inquilinismo.",
+        "D": "canibalismo.",
+        "E": "parasitismo."
+      },
+      "gabarito": "C",
+      "comentario": "As plantas epífitas utilizam árvores maiores apenas como suporte para alcançar maior luminosidade, sem retirar-lhes seiva nem causar prejuízo, o que configura inquilinismo (epifitismo). Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q39",
+      "numero": 39,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Climatologia e fatores da biodiversidade nas florestas tropicais",
+      "contexto": null,
+      "enunciado": "Nas florestas tropicais úmidas, encontra-se mais da metade das espécies vivas do planeta Terra. Nos diversos estratos dessas florestas, criam-se diversos hábitats, onde convive um grande número das mais variadas espécies. Quando a quantidade de espécies é muito elevada, podemos dizer que se trata de uma área com megadiversidade.\n\nAlgumas das principais causas da elevada biodiversidade nas florestas citadas são",
+      "alternativas": {
+        "A": "presença de tundra, solo fértil e vegetação xerófita exuberante.",
+        "B": "grande luminosidade, muita umidade e elevada temperatura média.",
+        "C": "baixa temperatura média, solos rasos e chuvas convectivas abundantes.",
+        "D": "forma plana do terreno, baixa temperatura média e elevada amplitude térmica.",
+        "E": "rios intermitentes, grande quantidade de vegetação rasteira e pequena luminosidade."
+      },
+      "gabarito": "B",
+      "comentario": "As regiões equatoriais e tropicais úmidas recebem intensa radiação solar (grande luminosidade), apresentam altas temperaturas médias e elevada pluviosidade/umidade ao longo do ano, favorecendo a produtividade biológica e a biodiversidade. Alternativa (B) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q40",
+      "numero": 40,
+      "area": "Matemática",
+      "assunto": "Geometria plana: semelhança de triângulos e razão entre áreas",
+      "contexto": "Figura ilustrando a Antártida/Polo Sul com dois triângulos retângulos isósceles encaixados e semelhantes: um triângulo interno menor ABC e um triângulo externo maior DEF.",
+      "enunciado": "O papel das doenças na conservação da vida selvagem é por vezes subestimado. Durante expedições no Polo Sul, acredita-se que os cães utilizados para o transporte de trenós tenham transmitido o vírus da cinomose canina a uma espécie de foca que habitava essa região, levando à ocorrência de extensa mortalidade desses animais.\n\n<https://tinyurl.com/y23ykngw> Adaptado. Acesso em: 10.02.2019\n\nSuponha que, em determinado período de uma expedição esse vírus tenha se propagado na região delimitada pelo triângulo ABC, da figura, em que:\n• a medida de AC é igual a 70 km;\n• o ângulo BÂC é reto;\n• o ângulo ABC mede 45°.\n\nApós um mês, essa doença atingiu a área correspondente ao triângulo DEF, em que:\n• a medida de DF é igual a 140 km;\n• o ângulo EDF é reto;\n• o ângulo DEF mede 45°.\n\nSobre a área do triângulo DEF, é correto afirmar que ela é",
+      "alternativas": {
+        "A": "a metade da área ABC.",
+        "B": "a quarta parte da área ABC.",
+        "C": "o dobro da área ABC.",
+        "D": "o quádruplo da área ABC.",
+        "E": "o sétuplo da área ABC."
+      },
+      "gabarito": "D",
+      "comentario": "Ambos são triângulos retângulos isósceles (ângulos 90°, 45° e 45°), logo são semelhantes. Como o lado DF (140 km) é o dobro do lado homólogo AC (70 km), a razão de semelhança é k = 2, e a razão entre as áreas é k² = 2² = 4 (o quádruplo). Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q41",
+      "numero": 41,
+      "area": "Física",
+      "assunto": "Espectro eletromagnético: comprimento de onda e energia da radiação",
+      "contexto": "Diagrama \"ESPECTRO ELETROMAGNÉTICO\" mostrando, da esquerda para a direita (comprimento de onda decrescente de 10³ m até 10⁻¹³ m): Rádio (10³ a 1), Microondas (1 a 10⁻³), Infravermelho (10⁻³ a 10⁻⁵), Luz visível (10⁻⁵ a 10⁻⁷), Ultravioleta (10⁻⁷ a 10⁻⁸), Raios X (10⁻⁸ a 10⁻¹¹) e Raios Gama (10⁻¹¹ a 10⁻¹³).",
+      "enunciado": "O acidente nuclear de Chernobyl foi responsável por uma série de modificações na biodiversidade local, quando espalhou pela região grandes quantidades de material radioativo, cuja principal emissão consiste em ondas eletromagnéticas com os menores comprimentos de onda e, portanto, maiores energias. Uma das modificações da biodiversidade que chamou a atenção de pesquisadores foi a diminuição de muitas espécies de insetos.\n\nHá estudos sobre a esterilização de insetos machos do Aedes aegypti na esperança de atacar diretamente esse mosquito. Mosquitos machos são expostos a radiações semelhantes às de Chernobyl, sofrendo modificações críticas em seu material genético, que inibem sua proliferação.\n\nA figura apresenta o espectro das ondas eletromagnéticas e logo abaixo a ordem de grandeza de seus comprimentos de onda em metros.\n\n<http://tinyurl.com/yyg6we75> Acesso em: 30.03.19. Original colorido.\n\nDe acordo com o texto, o tipo de radiação potencialmente capaz de combater o mosquito citado é",
+      "alternativas": {
+        "A": "micro-ondas.",
+        "B": "infravermelho.",
+        "C": "ultravioleta.",
+        "D": "raios X.",
+        "E": "raios gama."
+      },
+      "gabarito": "E",
+      "comentario": "No espectro eletromagnético apresentado, as ondas eletromagnéticas com os menores comprimentos de onda (na ordem de 10⁻¹¹ a 10⁻¹³ m) e maiores energias são os raios gama. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q42",
+      "numero": 42,
+      "area": "História e Ciências Humanas",
+      "assunto": "Biopirataria, biodiversidade e conhecimentos tradicionais",
+      "contexto": null,
+      "enunciado": "Biopirataria é crime. Ela consiste na apropriação indevida de recursos da biodiversidade para uso científico ou biotecnológico.\n\nNão bastasse a apropriação de recursos da biodiversidade, a biopirataria praticada em território brasileiro também se apropria de conhecimentos acumulados por comunidades tradicionais, como a medicina da floresta e as práticas da cultura indígena.\n\nNo Brasil, a biopirataria é praticada desde a época do Descobrimento, quando recursos biológicos do país já eram levados para outros continentes. O exemplo mais conhecido é o próprio pau-brasil, cuja exploração no período colonial foi responsável por devastar um dos maiores biomas brasileiros: a Mata Atlântica.\n\nPodemos encontrar alguns exemplos clássicos da biopirataria no Brasil. Um deles diz respeito ao cupuaçu, que por pouco não se tornou patente de uma empresa japonesa - o que só não ocorreu devido à mobilização nacional e internacional que forçou o governo japonês a desistir da patente. O mesmo não pode ser dito da patente do princípio ativo contido no veneno da jararaca, ainda pertencente a uma empresa estadunidense que, na década de 1970, desenvolveu um remédio usado no tratamento de hipertensão arterial.\n\nOutro caso é o conhecimento indígena sobre o veneno do sapo verde, que gerou dez patentes para indústrias farmacêuticas e nenhum retorno financeiro aos índios da Amazônia.\n\n<https://tinyurl.com/y8heaay5> Acesso em: 27.01.2019. Adaptado.\n\nDe acordo com o texto, podemos afirmar corretamente que a biopirataria",
+      "alternativas": {
+        "A": "teve início com o surgimento e a expansão de indústrias farmacêuticas no mundo.",
+        "B": "contribuiu indiretamente para o extermínio do vírus que causa a hipertensão arterial.",
+        "C": "se apossa indevidamente dos conhecimentos acumulados por comunidades tradicionais.",
+        "D": "provocou o incremento das importações brasileiras do cupuaçu cultivado no Japão.",
+        "E": "é permitida pelo poder público que fiscaliza, autoriza e incentiva sua prática."
+      },
+      "gabarito": "C",
+      "comentario": "O segundo parágrafo afirma explicitamente que a biopirataria também se apropria indevidamente de conhecimentos acumulados por comunidades tradicionais e indígenas. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q43",
+      "numero": 43,
+      "area": "História e Ciências Humanas",
+      "assunto": "Expansão marítima ibérica e comércio de especiarias",
+      "contexto": null,
+      "enunciado": "A Indonésia, um dos países mais populosos do mundo, é também o segundo com a maior biodiversidade do planeta. Nesse país estão as Molucas, que ficaram conhecidas no passado como as \"Ilhas das especiarias\". Foi a partir delas que provavelmente se espalhou pelo mundo o cravo-da-índia.\n\nHoje, a ilha de Zanzibar, que faz parte da Tanzânia, é a maior produtora mundial de cravo-da-índia. São grandes produtores também Madagascar e a própria Indonésia. No Brasil, a Bahia é o principal produtor comercial desse item.\n\n<https://tinyurl.com/y9johgqz> Acesso em: 03.02.2019. Adaptado.\n\nAssinale a alternativa que apresenta o processo histórico que pôs os lugares citados no texto em contato.",
+      "alternativas": {
+        "A": "As cruzadas do século II a.C.",
+        "B": "As caravanas indianas do século XII",
+        "C": "As navegações ibéricas do século XV",
+        "D": "O surgimento da rota da seda no século IV a.C.",
+        "E": "Os movimentos migratórios islâmicos no século III"
+      },
+      "gabarito": "C",
+      "comentario": "A expansão marítima ibérica iniciada no século XV interligou as costas africanas, o Oceano Índico (Zanzibar, Madagascar, Molucas/Indonésia) e a América portuguesa (Bahia/Brasil). Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q44",
+      "numero": 44,
+      "area": "Biologia e Saúde",
+      "assunto": "Parasitoses humanas de veiculação hídrica: amebíase",
+      "contexto": null,
+      "enunciado": "A construção de instalações sanitárias adequadas, tais como privadas, esgotos e fossas sépticas, que diminuem a eutrofização e impedem a contaminação da água e de alimentos, são formas de prevenção da doença descrita: parasitose humana adquirida ao se ingerir cistos (formas de resistência) presentes na água ou em alimentos contaminados com fezes de pessoas doentes. No interior do intestino, a parede do cisto se rompe, libertando os parasitas, que invadem as glândulas da parede intestinal, onde passam a se alimentar de tecidos do hospedeiro. Esses locais podem inflamar-se e romper-se, liberando sangue, muco e milhares de parasitas, muitos já na forma de cistos, que serão eliminados com as fezes. Entre os sintomas dessa parasitose, destacam-se diarreias e dor de estômago e, em casos mais graves, ocorrem diarreias com sangue e a pessoa pode tornar-se anêmica.\n\nA doença parasitária descrita é denominada",
+      "alternativas": {
+        "A": "amebíase.",
+        "B": "dengue.",
+        "C": "hepatite.",
+        "D": "malária.",
+        "E": "teníase."
+      },
+      "gabarito": "A",
+      "comentario": "A transmissão fecal-oral por ingestão de cistos em água ou alimentos contaminados, causando ulcerações na mucosa intestinal e disenteria com sangue e muco, caracteriza a amebíase (causada pelo protozoário Entamoeba histolytica). Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q45",
+      "numero": 45,
+      "area": "Biologia e Saúde",
+      "assunto": "Botânica: classificação vegetal (gimnospermas e angiospermas)",
+      "contexto": null,
+      "enunciado": "Depois de sete anos de trabalho, um grupo de botânicos concluiu a versão mais recente de um amplo levantamento sobre a diversidade de plantas, algas e fungos do Brasil. Quase metade é exclusiva (endêmica) do território nacional, o que coloca o Brasil como o país com a maior riqueza de plantas do mundo.\n\nEsse levantamento destaca que o grupo vegetal predominante no país é o das plantas com sementes protegidas por frutos suculentos ou secos, as chamadas angiospermas. Nesse grupo estão árvores, como os ipês e os jacarandás; as roseiras e outras espécies ornamentais; os feijoeiros; os pés de amendoim; os pés de milho e a maioria dos vegetais usados na alimentação.\n\nEsse levantamento destaca, também, que a Floresta Amazônica abriga a maior diversidade do grupo das plantas sem frutos e com sementes expostas, as gimnospermas, sendo suas representantes mais conhecidas as coníferas, como as araucárias, tipo de pinheiro que pode atingir uma altura de até 50 metros, apresentando uma copa com formato semelhante a uma taça.\n\n<http://tinyurl.com/yynu7h8/> Acesso em: 27.01.2019. Adaptado.\n\nA partir das informações do texto, é correto afirmar que",
+      "alternativas": {
+        "A": "o Brasil é considerado o país com a maior riqueza de plantas endêmicas do mundo, porque mais da metade de suas espécies vegetais veio de outros países.",
+        "B": "as angiospermas se caracterizam por serem plantas de pequeno porte, sem folhas, sem frutos e sem vasos condutores de seiva.",
+        "C": "o fruto da araucária, típica da região amazônica, é suculento e muito usado na alimentação por ser rico em amido.",
+        "D": "as plantas angiospermas apresentam frutos sem sementes, como o feijão, o amendoim, o pinhão e a banana.",
+        "E": "as plantas gimnospermas e angiospermas possuem em comum a presença de sementes."
+      },
+      "gabarito": "E",
+      "comentario": "Tanto as gimnospermas (sementes expostas, sem frutos) quanto as angiospermas (sementes protegidas por frutos) são espermatófitas, ou seja, possuem sementes. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q46",
+      "numero": 46,
+      "area": "Matemática",
+      "assunto": "Proporcionalidade com o cubo e potenciação",
+      "contexto": null,
+      "enunciado": "Segundo pesquisas, na história do planeta Terra, houve cinco grandes eventos cujos impactos sobre a biodiversidade foram tão devastadores que acarretaram extinções em massa, como a dos dinossauros.\n\nSuponha que um desses episódios foi causado por um impacto com um asteroide de 15 km de diâmetro, o que deixou em nosso planeta uma cratera de 200 km de diâmetro.\n\nConsidere que a energia liberada pelo impacto de um asteroide é diretamente proporcional apenas ao cubo do diâmetro da cratera formada.\n\nAssinale a expressão que relaciona corretamente a energia liberada E, no fenômeno descrito, com o diâmetro do asteroide, na qual k representa a constante de proporcionalidade.",
+      "alternativas": {
+        "A": "E = k · 15",
+        "B": "E = k · 200",
+        "C": "E = k · 3 000",
+        "D": "E = k · 3 3750",
+        "E": "E = k · 8 000 000"
+      },
+      "gabarito": "E",
+      "comentario": "Como a energia E é diretamente proporcional ao cubo do diâmetro da cratera (d = 200 km), temos E = k · 200³ = k · 8 000 000. Alternativa (E) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q47",
+      "numero": 47,
+      "area": "Química",
+      "assunto": "Química Ambiental e interdisciplinaridade",
+      "contexto": null,
+      "enunciado": "A Química Ambiental estuda todo e qualquer processo químico que ocorra na natureza, sendo importante para a manutenção da biodiversidade.\n\nÉ o campo de estudos que tem por objetivo conhecer esses processos, que ocorrem de forma natural ou provocada por alguma interferência humana. O alvo é gerar esclarecimento sobre todos os mecanismos que controlam a quantidade de substâncias na natureza.\n\nSem sombra de dúvidas, essa área da Química está diretamente relacionada com diversas outras ciências, como Geografia, Ecologia, Geologia, Agronomia, Biologia e Toxicologia.\n\n<https://tinyurl.com/y6r2ca35> Acesso em: 04.02.2019. Adaptado.\n\nAssinale a alternativa correta sobre o conteúdo baseado no texto.",
+      "alternativas": {
+        "A": "A Química Ambiental é responsável por resolver problemas industriais.",
+        "B": "A Química é capaz de controlar os problemas ambientais sem envolvimento de outras áreas.",
+        "C": "A relação entre áreas do conhecimento é importante no estudo de processos químicos que ocorrem naturalmente ou de origem antropogênica.",
+        "D": "Entre os processos químicos naturais, o ciclo da água pode ser interrompido pela Química Ambiental sem danos ao meio ambiente.",
+        "E": "O foco da Química Ambiental é controlar a quantidade de poluentes pela remoção desses compostos do ambiente."
+      },
+      "gabarito": "C",
+      "comentario": "O texto destaca que a Química Ambiental investiga processos químicos naturais ou causados pela ação humana em estreita integração com outras ciências. Alternativa (C) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q48",
+      "numero": 48,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Mudanças climáticas, efeito estufa e aquecimento global",
+      "contexto": null,
+      "enunciado": "Embora o clima tenha apresentado mudanças ao longo da história da Terra, em todas as escalas de tempo, percebe-se que a mudança atual apresenta alguns aspectos distintos. Um exemplo é a concentração de gás carbônico na atmosfera, observada em 2005, que excedeu, e muito, a variação natural dos últimos 650 mil anos, atingindo o valor recorde de 379 partes por milhão em volume (ppm), isto é, um aumento de quase 100 ppm desde a era pré-industrial.\n\nOutro aspecto distinto da mudança atual do clima é a sua origem: enquanto as mudanças do clima, no passado, decorreram de fenômenos naturais, a maior parte da atual mudança do clima, particularmente nos últimos 50 anos, é atribuída às atividades humanas.\n\nA principal evidência dessa mudança é o aquecimento global, que foi detectado no aumento da temperatura média global do ar e dos oceanos, no derretimento generalizado da neve e do gelo e, consequentemente, na elevação do nível do mar, fato que não pode mais ser negado.\n\nAtualmente, as temperaturas médias globais de superfície são as maiores dos últimos cinco séculos. A temperatura média global da superfície aumentou cerca de 0,74 °C nos últimos cem anos.\n\n<https://tinyurl.com/y72aq8tf> Acesso em: 21.01.2019. Adaptado.\n\nDe acordo com o texto, é correto afirmar que",
+      "alternativas": {
+        "A": "o aquecimento global é um problema real e pode ser constatado por evidências como o aumento da temperatura média global, o derretimento da neve e do gelo e a consequente elevação do nível do mar.",
+        "B": "não existem evidências de que estamos entrando em uma era de alteração climática e de que essa alteração causaria a deterioração do meio ambiente ou dos padrões de vida humanos.",
+        "C": "as mudanças climáticas dos últimos cinquenta anos são naturais e permanentes, e a Terra pouco se aqueceu ao longo desse período.",
+        "D": "os animais invertebrados são os principais responsáveis pelas alterações climáticas que ocorreram ao longo do tempo no planeta.",
+        "E": "a Terra, durante os últimos cem anos, tem esfriado, apesar do aumento das emissões de gás carbônico."
+      },
+      "gabarito": "A",
+      "comentario": "O terceiro parágrafo elenca exatamente essas evidências do aquecimento global: aumento da temperatura média do ar e dos oceanos, degelo generalizado e elevação do nível do mar. Alternativa (A) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q49",
+      "numero": 49,
+      "area": "História e Ciências Humanas",
+      "assunto": "Mentalidade medieval, teocentrismo e relação com a natureza",
+      "contexto": null,
+      "enunciado": "Para o homem europeu medieval, o referencial de todas as coisas era o sagrado, fenômeno comum de sociedades muito dependentes da natureza e, portanto, à mercê de forças desconhecidas e não controláveis. Isso gerava, compreensivelmente, um sentimento generalizado de insegurança. Temia-se pelo resultado, quase sempre pobre, das colheitas. Temia-se a presença frequente das epidemias, que não se sabia combater. Desamparado diante de uma natureza frequentemente hostil, o indivíduo procurava as origens disso, e as possíveis escapatórias, num mundo do Além.\n\nFRANCO JÚNIOR, Hilário. A Idade Média, nascimento do Ocidente. São Paulo: Brasiliense, 2006, p. 139. Adaptado.\n\nDe acordo com o autor, é correto afirmar que",
+      "alternativas": {
+        "A": "o desenvolvimento do sistema de rotação tornava as colheitas previsíveis e dinamizava as redes comerciais intercontinentais, das quais a Europa feudal era o principal centro produtor.",
+        "B": "a sacralização foi substituída pelos investimentos no desenvolvimento da ciência, vista como meio de solucionar os problemas que afligiam o europeu medieval.",
+        "C": "a relação da sociedade medieval com a natureza era pacífica, porque o racionalismo indicava soluções práticas para os problemas cotidianos.",
+        "D": "a sensação de insegurança diante do inesperado fez com que essas sociedades medievais buscassem a solução no sobrenatural.",
+        "E": "a sociedade medieval, de valores antropocêntricos, viu na domesticação da natureza a solução para problemas sanitários."
+      },
+      "gabarito": "D",
+      "comentario": "O autor explica que a vulnerabilidade diante das colheitas e epidemias levava o homem medieval a buscar explicações e amparo no sagrado (\"num mundo do Além\"). Alternativa (D) correta."
+    },
+    {
+      "id": "ETEC-2019-2S-Q50",
+      "numero": 50,
+      "area": "Geografia e Ciências da Terra",
+      "assunto": "Desmatamento e perda de biodiversidade nas regiões tropicais",
+      "contexto": null,
+      "enunciado": "Tanto a comunidade científica internacional quanto os governos e as entidades não governamentais ambientalistas vêm alertando para a perda da diversidade biológica em todo o mundo, particularmente nas regiões tropicais, pois as pressões econômicas estão levando a uma ampla conversão das florestas tropicais em um mosaico de hábitats alterados por ação humana.\n\nAssinale a alternativa que apresenta um dos principais processos responsáveis pela diminuição da biodiversidade tropical nativa.",
+      "alternativas": {
+        "A": "A ampliação desordenada das fronteiras agropecuárias dentro de áreas nativas.",
+        "B": "Os investimentos e pesquisas para descobrir fontes alternativas de recursos.",
+        "C": "A fiscalização no que diz respeito à exploração da natureza e à poluição.",
+        "D": "O uso sustentável dos recursos bióticos e abióticos.",
+        "E": "A criação de maiores áreas de proteção ambiental."
+      },
+      "gabarito": "A",
+      "comentario": "O avanço desordenado da agropecuária sobre florestas nativas substitui ecossistemas complexos por pastagens e monoculturas, reduzindo drasticamente a biodiversidade tropical. Alternativa (A) correta."
+    }
+  ]
+}
